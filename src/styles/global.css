@@ -119,7 +119,7 @@ img{ max-width: 100%; display: block; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px var(--pad);
+  padding: 7px var(--pad);
   transition: background .3s, box-shadow .3s;
 }
 .nav.scrolled,
@@ -127,6 +127,36 @@ img{ max-width: 100%; display: block; }
   background: color-mix(in srgb, var(--paper) 94%, transparent);
   backdrop-filter: blur(10px);
   box-shadow: 0 1px 0 var(--line-soft);
+}
+.nav-identity{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+.nav-logo{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--carbon);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s;
+}
+.nav-logo:hover,
+.nav-logo:focus-visible,
+.nav-logo:active{ color: var(--rosso-ink); }
+.nav-logo-mark{
+  display: block;
+  flex: none;
+  transform-origin: center;
+  transition: transform .8s cubic-bezier(.22, .8, .25, 1);
 }
 .nav-brand{
   display: inline-flex;
@@ -548,7 +578,7 @@ a.contact-mail:hover{ text-decoration-color: var(--white); }
   .quali-cols{ grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px){
+@media (max-width: 720px){
   :root{ --nav-h: 64px; }
   .nav{ flex-wrap: nowrap; padding-block: 8px; }
   .nav-brand{ min-height: 44px; }
@@ -589,7 +619,20 @@ a.contact-mail:hover{ text-decoration-color: var(--white); }
     border-bottom: 0;
   }
   .nav-links a[aria-current="location"]{ color: var(--rosso-ink); }
+}
+
+@media (max-width: 640px){
   .section-title{ font-stretch: 115%; }
+}
+
+@media (max-width: 380px){
+  .nav{ gap: 6px; }
+  .nav-identity{ gap: 6px; }
+  .nav-logo{ flex-basis: 44px; width: 44px; }
+  .nav-brand{ font-size: 11px; letter-spacing: .1em; }
+  .nav-controls{ gap: 6px; }
+  .nav-cta-mobile,
+  .nav-toggle{ padding-inline: 10px; }
 }
 @font-face {
   font-family: Archivo;

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavScroll, type NavSectionId } from '../hooks/useNavScroll';
+import { LogoButton } from './LogoButton';
 
 const NAV_ITEMS: readonly { id: NavSectionId; label: string }[] = [
   { id: 'projects', label: 'Projects' },
@@ -23,7 +24,7 @@ export function Navigation() {
       if (!navRef.current?.contains(event.target as Node)) setMenuOpen(false);
     }
     function onResize() {
-      if (window.innerWidth > 640) setMenuOpen(false);
+      if (window.innerWidth > 720) setMenuOpen(false);
     }
 
     document.addEventListener('keydown', onKeyDown);
@@ -43,7 +44,10 @@ export function Navigation() {
       id="nav"
       aria-label="Primary"
     >
-      <a className="nav-brand" href="#top" onClick={() => setMenuOpen(false)}>JAR<em>ROD</em></a>
+      <div className="nav-identity">
+        <LogoButton />
+        <a className="nav-brand" href="#top" onClick={() => setMenuOpen(false)}>JAR<em>ROD</em></a>
+      </div>
       <div className="nav-controls">
         <ul className="nav-links" id="nav-menu">
           {NAV_ITEMS.map(({ id, label }) => (
