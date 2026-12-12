@@ -1,16 +1,32 @@
+import { useState } from 'react';
 import { ExperienceRow } from './ExperienceRow';
 import { experience } from './experience';
 
 export function ExperienceSection() {
+  const [openPosition, setOpenPosition] = useState<string | null>(null);
+
   return (
-    <section id="experience" className="section wrap">
-      <div className="titlebar">
-        <h2 className="display section-title">Experience</h2>
-        <div className="tag">Work history</div>
+    <section className="section" id="experience">
+      <div className="wrap">
+        <div className="section-head">
+          <p className="eyebrow">Classification</p>
+          <p className="mono section-index">SEC · 03</p>
+        </div>
+        <h2 className="section-title display">Experience</h2>
+        <div className="classification-list">
+          {experience.map((entry) => {
+            const expanded = openPosition === entry.position;
+            return (
+              <ExperienceRow
+                key={entry.position}
+                entry={entry}
+                expanded={expanded}
+                onToggle={() => setOpenPosition((current) => (current === entry.position ? null : entry.position))}
+              />
+            );
+          })}
+        </div>
       </div>
-      {experience.map((entry) => (
-        <ExperienceRow key={entry.organization} entry={entry} />
-      ))}
     </section>
   );
 }

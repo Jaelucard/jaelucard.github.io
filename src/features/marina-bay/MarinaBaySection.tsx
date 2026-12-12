@@ -1,7 +1,6 @@
-import { Component, lazy, Suspense, useRef, useState } from 'react';
+import { Component, lazy, Suspense, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ROAD_HALF_WIDTH, TRACK, TRACK_VIEW, sampleTrack } from './track';
-import { CHECKPOINT_COUNT } from './simulation';
 import './marina-bay.css';
 
 const MarinaBayGame = lazy(() => import('./MarinaBayGame'));
@@ -68,77 +67,47 @@ function CircuitPreview() {
   </svg>;
 }
 
-function Briefing() {
+function Briefing({ loading, onStart }: { loading?: boolean; onStart?: () => void }) {
   return <div className="mb-board">
-    <div className="mb-stage mb-stage-preview"><CircuitPreview /><div className="mb-map-caption"><span className="mb-live-dot" /> SINGAPORE STREET CIRCUIT</div></div>
+    <div className="mb-stage mb-stage-preview"><CircuitPreview /><div className="mb-map-caption"><span className="mb-live-dot" /> FULL CIRCUIT. YOUR RACING LINE.</div></div>
     <aside className="mb-pit-wall mb-briefing">
-      <span className="mb-kicker">Driver briefing</span>
-      <h3>Set a lap time.</h3>
-      <p>I mapped the circuit from its centreline and placed {CHECKPOINT_COUNT - 1} checkpoints along it. Cross them in order, then drive over the finish line to record your time.</p>
+      <span className="mb-kicker">A little detour</span>
+      <h3>Your city.<br />Your hot lap.</h3>
+      <p>All 19 corners of Marina Bay. A tiny car, forgiving handling, and one more reason to stay a while.</p>
+      <button type="button" className="mb-button mb-button-primary" onClick={onStart} disabled={loading}>
+        {loading ? 'Opening the circuit…' : 'Start your lap'}<span aria-hidden="true">↗</span>
+      </button>
       <div className="mb-control-summary mb-controls-keyboard">
         <span><kbd>W</kbd> Accelerate</span>
         <span><kbd>A</kbd><kbd>D</kbd> Steer</span>
         <span><kbd>S</kbd> Brake / reverse</span>
       </div>
       <div className="mb-control-summary mb-controls-touch">
-        <span>Hold the accelerator and steer with your other thumb.</span>
+        <span>Hold <strong>Accelerate</strong> + <strong>← / →</strong> together to steer through corners.</span>
       </div>
       <p className="mb-small mb-small-keyboard">Arrow keys work too. On-screen controls appear when you start.</p>
-      <p className="mb-small mb-small-touch">The timer starts when you move.</p>
+      <p className="mb-small mb-small-touch">Multi-touch pedals and steering appear as soon as the circuit opens.</p>
     </aside>
   </div>;
 }
 
 export function MarinaBaySection() {
   const [opened, setOpened] = useState(false);
-  const startRef = useRef<HTMLButtonElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
-  function exitGame() {
-    setOpened(false);
-    requestAnimationFrame(() => {
-      sectionRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
-      startRef.current?.focus({ preventScroll: true });
-    });
-  }
-  return <section ref={sectionRef} id="marina-bay" className="section mb-section" aria-labelledby="mb-title">
+  return <section id="marina-bay" className="section mb-section" aria-labelledby="mb-title">
     <div className="wrap">
-      <div className="mb-heading">
-        <h2 id="mb-title" className="display section-title">Marina Bay</h2>
-        {!opened && <button ref={startRef} type="button" className="mb-button mb-button-primary mb-launch" onClick={() => setOpened(true)}>Start your lap</button>}
-      </div>
+      <div className="section-head"><p className="eyebrow">Off the clock</p><span className="mono section-index">Extra lap</span></div>
+      <div className="mb-heading"><h2 id="mb-title" className="display section-title">One more <span>lap.</span></h2><p>A short break in Singapore.<br />A full lap of Marina Bay.</p></div>
       <div className="mb-shell">
         <div className="mb-topbar">
           <div className="mb-event">
             <SingaporeFlag />
-            <strong>SINGAPORE</strong>
-            <span className="mb-tag">TIME TRIAL</span>
+            <strong>MARINA BAY</strong>
+            <span className="mb-tag">ARCADE CLUB</span>
           </div>
-          {opened ? <button type="button" className="mb-button mb-return" onClick={exitGame}>Exit lap</button>
-            : <span className="mb-circuit-info">{(TRACK.length / 1000).toFixed(3)} KM <span aria-hidden="true">/</span> {TRACK.turns.length} TURNS</span>}
+          <span className="mb-circuit-info">4.927 KM <span aria-hidden="true">/</span> 19 TURNS</span>
         </div>
-        {opened ? <GameBoundary><Suspense fallback={<div className="mb-loading" role="status">Opening the circuit…</div>}><MarinaBayGame /></Suspense></GameBoundary> : <Briefing />}
-        <div className="mb-bottom-bar">
-          <a href="https://github.com/bacinger/f1-circuits" target="_blank" rel="noopener noreferrer">Circuit data by Tomislav Bacinger · F1 Circuits</a>
-          <details className="mb-license"><summary>MIT licence</summary><p>{`Copyright (c) 2019-2025 Tomislav Bacinger
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.`}</p></details>
-        </div>
+        {opened ? <GameBoundary><Suspense fallback={<Briefing loading />}><MarinaBayGame /></Suspense></GameBoundary> : <Briefing onStart={() => setOpened(true)} />}
+        <div className="mb-bottom-bar"><span>Full circuit layout. Forgiving arcade handling.</span><a href="https://github.com/bacinger/f1-circuits" target="_blank" rel="noopener noreferrer">Circuit data: F1 Circuits <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>
   </section>;

@@ -34,7 +34,6 @@ CNAME                                Repository-root custom-domain file
 public/
   CNAME                              Custom-domain file copied into the build
   .nojekyll                          Allows GitHub Pages to serve the _next assets
-  resumes/                           English and Chinese PDF downloads without personal phone numbers
   assets/
     favicon.svg                      Browser tab icon (vector path)
     og.png                           Social sharing preview image
@@ -56,18 +55,16 @@ src/
   components/
     Navigation.tsx                   Top navigation, active scroll-spy and mobile menu drawer
     Hero.tsx                         Introduction, headline and quick stats
-    Racing.tsx                       Track and car illustration
-    Resume.tsx                       Bilingual PDF picker and download links
-    Icon.tsx                         Shared inline icons
+    Ticker.tsx                       Seamless scrolling text strip
     DetailPanel.tsx                  Slide-over project details drawer
-    Footer.tsx                       Footer links, location and intro replay
+    classification.css               Classification boards, experience disclosure and detail panel styles
+    Footer.tsx                       Footer links, location and founding year
   features/
-    launch-intro/                    Homepage cinematic, fallback and video-to-Hero handoff
+    launch-intro/                    First-visit cinematic, fallback and video-to-Hero handoff
     marina-bay/                      Full-layout 2D driving game, controls, scoring and renderer
     projects/
       projects.ts                    Project entries and their content
       types.ts                       Project and project-media types
-      ProjectEvidence.tsx           Images, sample dialogues and evaluation results
       ProjectRow.tsx                 Reusable project classification row
       ProjectsSection.tsx            Projects classification board
     skills/
@@ -91,14 +88,14 @@ src/
       schedule.ts                    Singapore-day rotation and next midnight
   hooks/
     useNavScroll.ts                  Navigation scroll state and active-section scroll-spy
+    useReveal.ts                     Scroll reveals and motion fallbacks
   styles/
     global.css                       Design tokens, site styles and responsive rules
 ```
 
 ## Common updates
 
-- **Add or edit a project:** update `src/features/projects/projects.ts`. `types.ts` lists the required fields. The project ID is the shared link slug in `#project/<id>`. The list order sets row numbers, and `group` controls filtering. For an image, provide the WebP path under `/assets/projects/` and alt text in `media`. Other examples live in `ProjectEvidence.tsx`.
-- **Update the résumés:** replace the two public copies in `public/resumes/` and review the project lists in `src/components/Resume.tsx`.
+- **Add or edit a project:** update `src/features/projects/projects.ts`. `types.ts` lists the required fields. For an image, place a WebP file in `public/assets/projects/` and use an `/assets/projects/...` path, image dimensions and alt text in its `media` entry. A text cover uses `kind: 'cover'` and a subtitle.
 - **Update skills or experience:** edit `src/features/skills/skills.ts` or `src/features/experience/experience.ts`.
 - **Update the introduction or contact details:** edit `Hero.tsx`, `SkillsSection.tsx`, `ContactSection.tsx`, or `Footer.tsx` as appropriate. The about text is in `SkillsSection.tsx`, not the skills data file.
 - **Update the daily radio quotes:** edit `src/features/radio-quotes/quotes.ts`. Quotes rotate in list order at midnight Singapore time; changing the list can change the quote selected for a given day.
@@ -109,13 +106,13 @@ Run `npm test` and `npm run build` after changes to check the feature tests, Typ
 
 ## Cockpit launch intro
 
-The cockpit intro plays on homepage visits and reloads, with a fade from the neutral gear display into the Hero. Use `/?intro=1` or the footer's **Replay intro** button to replay it. The automatic intro respects reduced motion, Save-Data, anchor links and browser history restoration. Use `/?capture=hero` for a clean Hero capture without the navigation or action buttons.
+The cockpit intro plays on homepage visits and reloads, with a fade from the neutral gear display into the Hero. Use `/?intro=1` or the footer's **Replay intro** button to replay it. The automatic intro respects reduced motion, Save-Data, anchor links and browser history restoration. Use `/?capture=hero` for a clean Hero capture without the navigation or scroll cue.
 
 The build selects each viewport's render when its WebM, MP4 and WebP poster are present in `public/media/`. The required filenames and the handoff time are in `src/config/intro.ts`. With no render for a viewport, the portfolio plays the built-in animated sequence.
 
 ## Marina Bay mini racer
 
-The `#marina-bay` section sits between About and Radio Check and provides a fixed top-down driving game with the full 19-turn Marina Bay route. Its preview is prerendered with the portfolio; the game loads after **Start your lap**.
+The `#marina-bay` section sits directly below the Spotify player and provides a fixed top-down driving game with the full 19-turn Marina Bay route. Its preview is prerendered with the portfolio; the game loads after **Start your lap**.
 
 | Controls | Action |
 | --- | --- |

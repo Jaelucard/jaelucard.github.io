@@ -4,71 +4,92 @@ import { LogoButton } from './LogoButton';
 
 const NAV_ITEMS: readonly { id: NavSectionId; label: string }[] = [
   { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
-  { id: 'about', label: 'About' },
   { id: 'marina-bay', label: 'Play' },
 ];
 
 export function Navigation() {
-  const { activeSection } = useNavScroll();
-  const [open, setOpen] = useState(false);
-  const nav = useRef<HTMLElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const first = useRef<HTMLAnchorElement>(null);
+  const { scrolled, activeSection } = useNavScroll();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!open) return;
-    first.current?.focus({ preventScroll: true });
+    if (!menuOpen) return;
 
-    function closeOutside(event: PointerEvent) {
-      if (!nav.current?.contains(event.target as Node)) setOpen(false);
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setMenuOpen(false);
     }
-    const desktop = matchMedia('(min-width: 761px)');
-    function closeMenu() { setOpen(false); }
+    function onPointerDown(event: PointerEvent) {
+      if (!navRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    }
+    function onResize() {
+      if (window.innerWidth > 720) setMenuOpen(false);
+    }
 
-    document.addEventListener('pointerdown', closeOutside);
-    desktop.addEventListener('change', closeMenu);
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('resize', onResize);
     return () => {
-      document.removeEventListener('pointerdown', closeOutside);
-      desktop.removeEventListener('change', closeMenu);
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('resize', onResize);
     };
-  }, [open]);
+  }, [menuOpen]);
 
   return (
     <nav
-      id="nav" className="nav" aria-label="Primary" ref={nav}
-      onBlur={(event) => {
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-      }}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape' && open) {
-          setOpen(false);
-          toggle.current?.focus();
-        }
-      }}
+      ref={navRef}
+      className={`nav${scrolled ? ' scrolled' : ''}${menuOpen ? ' nav-open' : ''}`}
+      id="nav"
+      aria-label="Primary"
     >
-      <div className="navbar">
-        <div className="identity">
-          <LogoButton />
-          <a className="word" href="#top" onClick={() => setOpen(false)}>JAR<span>ROD</span></a>
-        </div>
-        <a className="contact-link" href="#contact" onClick={() => setOpen(false)}
-          aria-current={activeSection === 'contact' ? 'location' : undefined}>Contact</a>
-        <button type="button" ref={toggle} aria-controls="links" aria-expanded={open}
-          className="menu" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
-        <div id="links" className={open ? 'opened' : undefined}>
-          {NAV_ITEMS.map(({ id, label }, i) => (
-            <a
-              key={id}
-              ref={i === 0 ? first : null}
-              href={'#' + id}
-              onClick={() => setOpen(false)}
-              aria-current={activeSection === id ? 'location' : undefined}
-            >
-              {label}
-            </a>
+      <div className="nav-identity">
+        <LogoButton />
+        <a className="nav-brand" href="#top" onClick={() => setMenuOpen(false)}>JAR<em>ROD</em></a>
+      </div>
+      <div className="nav-controls">
+        <ul className="nav-links" id="nav-menu">
+          {NAV_ITEMS.map(({ id, label }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                aria-current={activeSection === id ? 'location' : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {label}
+              </a>
+            </li>
           ))}
-        </div>
+          <li className="nav-cta-desktop">
+            <a
+              className="nav-cta"
+              href="#contact"
+              aria-current={activeSection === 'contact' ? 'location' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              Contact
+            </a>
+          </li>
+        </ul>
+        <a
+          className="nav-cta nav-cta-mobile"
+          href="#contact"
+          aria-current={activeSection === 'contact' ? 'location' : undefined}
+          onClick={() => setMenuOpen(false)}
+        >
+          Contact
+        </a>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="nav-menu"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span>{menuOpen ? 'Close' : 'Menu'}</span>
+        </button>
       </div>
     </nav>
   );

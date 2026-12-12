@@ -5,14 +5,14 @@ import '../styles/global.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://jarrodlow.com'),
-  title: 'Jarrod Low | AI applications & backend engineering',
-  description: 'Jarrod Low, Computer Science and Design student at SUTD, on exchange in Hangzhou. AI applications, backend engineering, and systems projects.',
+  title: 'Jarrod Low — Portfolio',
+  description: 'Jarrod Low, Computer Science and Design student at SUTD, on exchange in Hangzhou. Computer vision, LLM evaluation, and systems projects.',
   alternates: { canonical: '/' },
   icons: { icon: { url: '/assets/favicon.svg', type: 'image/svg+xml' } },
   openGraph: {
     type: 'website',
     title: 'Jarrod Low · AI Engineer',
-    description: 'AI applications, backend engineering, and systems projects from an SUTD Computer Science and Design student in Hangzhou.',
+    description: 'Computer vision, LLM evaluation, and systems projects from an SUTD Computer Science and Design student in Hangzhou.',
     url: '/',
     images: '/assets/og.png',
   },

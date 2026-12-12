@@ -1,46 +1,33 @@
-import { Icon } from './Icon';
-import { Racing } from './Racing';
-import { Resume } from './Resume';
+import { RadioQuote } from '../features/radio-quotes/RadioQuote';
 
-export function Hero({ play, preview = false }: { play?: () => void; preview?: boolean }) {
+export function Hero({ quoteIndex, preview = false }: { quoteIndex?: number; preview?: boolean }) {
   return (
     <header className="hero" id={preview ? undefined : 'top'}>
-      <Racing />
-      <div className="intro">
-        <p className="special">
-          <i aria-hidden="true" />
-          AI applications <span>/</span> Backend engineering
-        </p>
-        <h1 className="display">Jarrod Low</h1>
-        <p className="statement">
-          I built Elo’s résumé parser and learning planner. My other projects include a toolkit for testing
-          language models and a task assistant that works in Chinese.
-        </p>
-        <dl className="facts">
-          {[
-            ['Based in', 'Hangzhou'],
-            ['Internship start', 'Feb or Mar 2027'],
-            ['Duration', '4 to 6 months'],
-          ].map(([a, b]) => (
-            <div key={a}>
-              <dt>{a}</dt>
-              <dd>{b}</dd>
-            </div>
-          ))}
-        </dl>
-        {!preview && (
-          <div className="actions">
-            <a href="#projects" className="pill solid">
-              View projects
-            </a>
-            <Resume />
-            <button className="play" onClick={play}>
-              <Icon kind="play" />
-              Play intro
-            </button>
+      <div className={preview ? 'poster' : 'poster reveal'}>
+        <p className="eyebrow poster-eyebrow">AI Engineer · Systems Builder</p>
+
+        <h1 className="poster-title display">JARROD</h1>
+
+        <div className="cells" aria-label="Quick stats and F1 radio quote">
+          <div className="cell">
+            <span className="cell-label">Seasons</span>
+            <span className="cell-value">23</span>
           </div>
-        )}
+          <div className="cell">
+            <span className="cell-label">Current Circuit</span>
+            <span className="cell-value">Hangzhou</span>
+          </div>
+          <RadioQuote fixedIndex={quoteIndex} />
+        </div>
+
+        <p className="poster-desc">
+          Computer Science and Design student at SUTD.
+          I train vision models, stress-test language models,
+          and build the systems around them.
+        </p>
       </div>
+
+      {!preview && <a className="hero-scroll mono" href="#projects">Scroll — lights out ↓</a>}
     </header>
   );
 }

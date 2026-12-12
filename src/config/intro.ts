@@ -45,6 +45,7 @@ export const INTRO_CONFIG = {
   skipRevealDelayMs: 400,
   loadTimeoutMs: 2500,
   mobileBreakpointPx: 768,
+  captureQuoteIndex: 0,
 } as const;
 
 export type IntroVideo = keyof typeof INTRO_VIDEOS;

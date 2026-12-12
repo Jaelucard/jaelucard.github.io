@@ -1,4 +1,3 @@
-import { Icon } from '../../components/Icon';
 import type { Project } from './types';
 
 export function ProjectRow({
@@ -13,21 +12,24 @@ export function ProjectRow({
   return (
     <button
       type="button"
-      id={`project-${project.id}`}
-      className={`project ${project.id}`}
+      className={`classification-row project-row${project.fastest ? ' fastest' : ''}`}
       aria-haspopup="dialog"
       aria-expanded={selected}
       onClick={(event) => onOpen(event.currentTarget)}
     >
-      <b className="place display">{project.round}</b>
-      <div className="name">
-        <h3>{project.name}</h3>
-        {project.course && <small className="course">{project.course}</small>}
-        {project.fastest && <span className="fast"><Icon kind="stopwatch" />Fastest lap</span>}
-      </div>
-      <span className="result">{project.result}</span>
-      <span className="type">{project.category}</span>
-      <Icon kind="detail" />
+      <span className="classification-position display">
+        <span className="classification-caption">Round</span>
+        {project.round}
+      </span>
+      <span className="classification-entry">
+        <span className="classification-name-line">
+          <span className="classification-name">{project.title}</span>
+          {project.fastest && <span className="classification-badge mono">Fastest Lap</span>}
+        </span>
+      </span>
+      <span className="classification-meta mono">{project.category}</span>
+      <span className="classification-meta mono">{project.year}</span>
+      <span className="classification-open" aria-hidden="true">+</span>
     </button>
   );
 }

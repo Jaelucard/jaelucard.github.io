@@ -3,7 +3,6 @@ import type { Playback } from './playback';
 import { fetchPlayback, formatTime, isStale } from './playback';
 import { startPlaybackPolling } from './polling';
 import spotifyLogo from './spotify-logo-white.svg';
-import { RadioQuote } from '../radio-quotes/RadioQuote';
 import './spotify.css';
 
 const unavailable: Playback = { status: 'unavailable' };
@@ -86,7 +85,6 @@ export function SpotifySection() {
           <p className="mono section-index">Pit Wall</p>
         </div>
 
-        <RadioQuote />
         {!track ? (
           <div
             className={`spotify-broadcast spotify-standby${entered ? ' spotify-entered' : ''}`}
