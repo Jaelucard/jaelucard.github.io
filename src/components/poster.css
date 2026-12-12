@@ -1,0 +1,194 @@
+/* A race poster set from the width of the name, including the overprint. */
+.hero {
+  scroll-margin-top: 4px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 100%;
+  align-items: center;
+  justify-items: center;
+  min-height: calc(100svh - 4px);
+  padding: calc(var(--nav-h) + clamp(30px, 5svh, 62px)) var(--pad) clamp(34px, 5svh, 68px);
+  overflow: clip;
+}
+.poster {
+  container-type: inline-size;
+  width: min(100%, 1170px, max(890px, 132svh));
+  text-align: center;
+}
+.poster-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85em;
+  font-size: clamp(11px, 1.12cqw, 14px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.poster-eyebrow span { color: var(--rosso); }
+.poster-eyebrow::before, .poster-eyebrow::after {
+  content: '';
+  background: repeating-linear-gradient(90deg, var(--rosso) 0 4px, transparent 4px 7px);
+  width: 18px;
+  height: .9em;
+  transform: skewX(-25deg);
+  margin-inline: .45em;
+}
+.poster-title {
+  margin: clamp(16px, 2.1cqw, 26px) 0 0;
+  font-size: 18.4cqw;
+  line-height: .82;
+  letter-spacing: -.028em;
+  text-indent: -.028em;
+}
+.illustration {
+  position: relative;
+  width: 78%;
+  margin: -7cqw auto 0;
+  isolation: isolate;
+}
+.illustration img { width: 100%; height: auto; position: relative; }
+.car-mark {
+  position: absolute;
+  left: 66%;
+  top: 50.5%;
+  width: 5.8%;
+  transform: rotate(-5deg) skewX(-16deg) scaleY(1.12);
+  opacity: .93;
+}
+.illustration::before {
+  content: '';
+  position: absolute;
+  inset: 80% -3% -4% -3%;
+  background: radial-gradient(ellipse closest-side, #1b161580, #32232229 69%, transparent);
+  transform: rotate(-2.25deg);
+  filter: blur(5px);
+}
+.poster-streams {
+  position: absolute;
+  overflow: visible;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--rosso);
+  transition: transform .65s cubic-bezier(.2,.65,.1,1);
+}
+.poster-wind { opacity: 0; stroke-dashoffset: 360; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .illustration:hover .poster-wind { animation: gust 2.5s ease-out; }
+  @keyframes gust {
+    0% { opacity: 0; }
+    15% { opacity: .74; }
+    100% { stroke-dashoffset: -700; opacity: 0; }
+  }
+}
+.poster-info { width: min(94%, 1010px); margin: clamp(22px, 3.3cqw, 42px) auto 0; }
+@media (max-width: 720px) { .poster-desc { margin-inline: auto; } }
+.cells {
+  display: grid;
+  grid-template-columns: .68fr 1.18fr 1.5fr;
+  border-block: 1px solid var(--line-dark);
+  padding-block: clamp(14px, 1.7cqw, 20px);
+}
+.cell {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-inline: 12px;
+}
+.cell + .cell { border-left: 1px solid var(--line-dark); }
+.cell-label {
+  font-size: 11px;
+  font-weight: 670;
+  color: var(--ink-subtle);
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  line-height: 1.25;
+}
+.cell-value {
+  font-family: "Archivo Poster", var(--font-sans);
+  font-size: clamp(18px, 2.75cqw, 33px);
+  font-weight: 900;
+  font-stretch: 120%;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.radio-quote-cell { gap: 4px; min-height: 63px; }
+.radio-quote {
+  font-size: clamp(14px, 1.68cqw, 20px);
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.radio-quote-case-sensitive { text-transform: none; font-family: var(--font-sans); }
+.radio-speaker { color: var(--ink-subtle); line-height: 1.2; }
+.poster-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  margin-top: clamp(22px, 2.6cqw, 32px);
+}
+.poster-desc {
+  max-width: 59ch;
+  text-align: left;
+  font-size: clamp(15px, 1.43cqw, 17px);
+  line-height: 1.55;
+  color: var(--ink-subtle);
+  text-wrap: pretty;
+}
+.poster-actions { display: flex; gap: 12px; flex-shrink: 0; }
+.poster-actions > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  gap: 11px;
+  border: 1px solid var(--carbon);
+  padding: 0 clamp(18px, 2.25cqw, 28px);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--carbon);
+  font: 750 12px var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.poster-actions .hero-scroll {
+  background: var(--rosso-surface);
+  color: white;
+  border-color: var(--rosso-surface);
+}
+.hero-scroll span { font: 500 21px/1 var(--font-sans); transition: transform .2s; }
+.hero-scroll:hover span { transform: translateY(3px); }
+.poster-actions > :hover { background: var(--carbon); border-color: var(--carbon); color: white; }
+@container (max-width: 880px) {
+  .poster-info { width: 100%; }
+  .poster-foot { flex-direction: column; gap: 22px; }
+  .poster-desc { text-align: center; text-wrap: balance; }
+  .illustration { width: 86%; }
+  .cell-label { font-size: 10px; letter-spacing: .15em; }
+}
+@container (max-width: 620px) {
+  .poster-eyebrow { font-size: clamp(9px, 2.5cqw, 11px); letter-spacing: .2em; gap: .5em; }
+  .poster-eyebrow::before, .poster-eyebrow::after { width: 11px; }
+  .poster-title { margin-top: 6cqw; }
+  .illustration { width: 104%; margin-inline: -2%; margin-top: -4cqw; }
+  .poster-info { margin-top: 8cqw; }
+  .cells { grid-template-columns: 35% 65%; padding: 0; }
+  .cell { gap: 6px; padding: 15px 4px; }
+  .cell-value { font-size: clamp(17px, 5.65cqw, 24px); }
+  .radio-quote-cell { grid-column: 1/-1; border-top: 1px solid var(--line-dark); min-height: 92px; gap: 5px; }
+  .cell.radio-quote-cell { border-left: 0; }
+  .radio-quote { font-size: clamp(14px, 4.5cqw, 19px); }
+  .poster-desc { max-width: 45ch; }
+  .poster-actions { gap: 9px; width: 100%; justify-content: center; }
+  .poster-actions > * { min-height: 46px; font-size: clamp(10px, 3cqw, 12px); letter-spacing: .075em; padding: 0 5cqw; gap: 6px; }
+}
+@container (max-width: 330px) {
+  .poster-eyebrow { letter-spacing: .12em; }
+  .poster-actions > * { padding: 0 3.2cqw; }
+}

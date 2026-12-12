@@ -1,0 +1,177 @@
+import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+
+const button = (page, name) => page.getByRole('button', { name });
+const round = (page, number) => page.locator('.round-switch button').nth(number - 1);
+const clock = page => page.locator('.lap-clock');
+const slider = page => page.getByRole('slider', { name: 'Replay position' });
+
+test('all instruments share the selected frame and the original project links remain available', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await page.getByRole('link', { name: 'View projects' }).click();
+  const opener = page.locator('.project-row').first();
+  await opener.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog', { name: 'F1 Dashboard' })).toBeVisible();
+  await expect(page.locator('.detail-link')).toHaveAttribute('href', /F1-Dashboard$/);
+  await expect(button(page, 'Close details')).toBeFocused();
+  await slider(page).press('Home');
+  await expect(clock(page)).toContainText('00:00.0');
+  await button(page, 'Next corner').click();
+  const time = await clock(page).innerText();
+  expect(time).not.toMatch(/^00:00\.0/);
+  await round(page, 2).click();
+  await expect(clock(page)).toHaveText(time);
+  await button(page, 'Full').click();
+  await expect(page.locator('.sample-call')).toContainText('kilometres');
+  await button(page, 'Write').click();
+  await page.getByLabel('Write a radio call').fill('Box, box! 42');
+  await expect(page.locator('.language-counts dd')).toHaveText(['3', '2.7', '2', '2']);
+  await round(page, 3).click();
+  await expect(clock(page)).toHaveText(time);
+  await button(page, 'Clean').click();
+  await expect(page.locator('.check-report')).toContainText(/^0 \//);
+  await button(page, 'Stale call').click();
+  await button(page, 'Next failure').click();
+  await expect(page.locator('.check-fail').first()).toBeVisible();
+  await round(page, 4).click();
+  const index = Number(await slider(page).inputValue());
+  await button(page, 'Frame →').click();
+  await expect(slider(page)).toHaveValue(String(index + 1));
+  await round(page, 5).click();
+  await button(page, 'Long').click();
+  await expect(button(page, 'Long')).toHaveAttribute('aria-pressed', 'true');
+  await expect(slider(page)).toHaveValue(String(index + 1));
+  await slider(page).press('End');
+  await expect(clock(page)).toContainText('01:44.1');
+  await button(page, 'Play replay').click();
+  await expect.poll(async () => Number(await slider(page).inputValue())).toBeLessThan(100);
+  await button(page, 'Pause replay').click();
+  await page.keyboard.press('Escape');
+  await expect(opener).toBeFocused();
+  expect(errors).toEqual([]);
+});
+
+test('race print is a real PNG, and leaving print mode restores the paused player', async ({ page }) => {
+  await page.goto('/');
+  await button(page, 'Lap replay').click();
+  await expect(button(page, 'Pause replay')).toBeVisible();
+  await button(page, 'Race print').click();
+  const downloading = page.waitForEvent('download');
+  await page.getByRole('link', { name: /Save PNG/ }).click();
+  const download = await downloading;
+  const file = await readFile(await download.path());
+  expect(file.subarray(1, 4).toString()).toBe('PNG');
+  expect([file.readUInt32BE(16), file.readUInt32BE(20)]).toEqual([1500, 2000]);
+  await round(page, 2).click();
+  await round(page, 1).click();
+  await expect(button(page, 'Play replay')).toBeVisible();
+  await page.getByRole('link', { name: 'Drive your own' }).click();
+  await expect(page.locator('#marina-bay')).toBeInViewport();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('failed lap request retries without losing access to project facts', async ({ page }) => {
+  let attempts = 0;
+  await page.route('**/reference-lap.json', route => {
+    if (attempts++ === 0) return route.fulfill({ json: [[99]] });
+    return route.continue();
+  });
+  await page.goto('/');
+  await button(page, 'Lap replay').click();
+  await expect(page.locator('.detail-description')).toContainText('OpenF1');
+  await button(page, 'Try again').click();
+  await expect(slider(page)).toBeVisible();
+  expect(attempts).toBe(2);
+});
+
+test('skill links, experience disclosure, contact and navigation remain accessible on a narrow phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/');
+  await button(page, 'Open navigation').press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#nav-menu a').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(button(page, 'Open navigation')).toBeFocused();
+  await button(page, 'React').click();
+  await expect(page.locator('.skill-projects button')).toHaveCount(2);
+  await page.locator('.skill-projects button').last().click();
+  await expect(page.getByRole('dialog', { name: 'LLM Eval Lab' })).toBeVisible();
+  for (const i of [3, 4, 5, 1, 2]) {
+    await round(page, i).click();
+    await expect(slider(page)).toBeVisible();
+    const overflows = await page.locator('.detail-panel, .lap-replay, .instrument-stage').evaluateAll(elements =>
+      elements.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className));
+    expect(overflows, 'Panel should fit at round ' + i).toEqual([]);
+  }
+  await button(page, 'Close details').click();
+  await expect(page.locator('.skill-projects button').last()).toBeFocused();
+  await page.locator('.experience-row').nth(1).click();
+  await expect(page.locator('#experience-panel-p2')).toBeVisible();
+  await page.locator('.experience-row').nth(2).click();
+  await expect(page.locator('#experience-panel-p2')).toBeHidden();
+  await expect(page.locator('.contact-btn')).toHaveAttribute('href', 'mailto:workjarrodlow@gmail.com');
+});
+
+test.describe('touch navigation and replay', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  test('menu, seek, playback rate and project switching respond to taps', async ({ page }) => {
+    await page.goto('/');
+    await button(page, 'Open navigation').tap();
+    await page.locator('#nav-menu a[href="#projects"]').tap();
+    await expect(page.locator('.project-row').first()).toBeInViewport();
+    await page.locator('.project-row').first().tap();
+    const seek = slider(page);
+    await seek.tap({ position: { x: 210, y: 25 } });
+    expect(Number(await seek.inputValue())).toBeGreaterThan(600);
+    await button(page, 'Playback speed').tap();
+    await expect(button(page, 'Playback speed')).toHaveText('2×');
+    await button(page, 'Play replay').tap();
+    await button(page, 'Pause replay').tap();
+    const after = await seek.inputValue();
+    await round(page, 5).tap();
+    await expect(seek).toHaveValue(after);
+    await button(page, 'Close details').tap();
+    await expect(page.locator('.project-row').first()).toBeInViewport();
+  });
+});
+
+test('a partial drive can be inspected without storing a trace or changing best lap', async ({ page }) => {
+  await page.goto('/#marina-bay');
+  await button(page, /Start your lap/).click();
+  const canvas = page.locator('canvas');
+  await expect(canvas).toBeFocused();
+  await page.keyboard.down('w');
+  await expect.poll(async () => Number(await page.locator('.mb-speed-line strong').innerText())).toBeGreaterThan(40);
+  await page.keyboard.up('w');
+  await page.keyboard.press('p');
+  await expect(button(page, 'Your replay')).toBeVisible();
+  await button(page, 'Replay your run').click();
+  const source = page.getByLabel('Recording', { exact: true });
+  await expect(source).toHaveValue('partial');
+  expect(Number(await slider(page).getAttribute('max'))).toBeLessThan(100);
+  await source.selectOption('reference');
+  await expect(slider(page)).toHaveAttribute('max', '1042');
+  await source.selectOption('partial');
+  await expect(page.locator('.mb-session-status')).toHaveAttribute('data-paused', 'true');
+  await button(page, 'Close details').click();
+  await expect(page.locator('.mb-lap-records dd').first()).toHaveText('--:--.---');
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
+  await page.reload();
+  await button(page, 'Lap replay').click();
+  await expect(slider(page)).toHaveAttribute('max', '1042');
+  await expect(source).toHaveCount(0);
+});
+
+test('without JavaScript the core portfolio content and source links remain readable', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
+  await page.goto('http://127.0.0.1:4173/');
+  await expect(page.locator('#projects .static-round a:visible')).toHaveCount(5);
+  await expect(page.locator('#experience .static-round:visible')).toHaveCount(3);
+  await expect(page.locator('#skills').getByText('React', { exact: true })).toBeVisible();
+  await expect(page.locator('.contact-mail').first()).toBeVisible();
+  await expect(page.locator('.hero-play')).toBeHidden();
+  await page.close();
+});

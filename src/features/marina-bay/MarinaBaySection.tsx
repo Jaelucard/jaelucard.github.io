@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useState } from 'react';
 import type { ReactNode } from 'react';
+import type { SaveRecording } from '../lap/telemetry';
 import { ROAD_HALF_WIDTH, TRACK, TRACK_VIEW, sampleTrack } from './track';
 import './marina-bay.css';
 
@@ -74,6 +75,7 @@ function Briefing({ loading, onStart }: { loading?: boolean; onStart?: () => voi
       <span className="mb-kicker">A little detour</span>
       <h3>Your city.<br />Your hot lap.</h3>
       <p>All 19 corners of Marina Bay. A tiny car, forgiving handling, and one more reason to stay a while.</p>
+      <noscript>Enable JavaScript to drive and replay your run.</noscript>
       <button type="button" className="mb-button mb-button-primary" onClick={onStart} disabled={loading}>
         {loading ? 'Opening the circuit…' : 'Start your lap'}<span aria-hidden="true">↗</span>
       </button>
@@ -91,7 +93,13 @@ function Briefing({ loading, onStart }: { loading?: boolean; onStart?: () => voi
   </div>;
 }
 
-export function MarinaBaySection() {
+type Props = {
+  onRecording: SaveRecording;
+  onReplay: (trigger: HTMLButtonElement) => void;
+  canReplay: boolean;
+};
+
+export function MarinaBaySection({ onRecording, onReplay, canReplay }: Props) {
   const [opened, setOpened] = useState(false);
   return <section id="marina-bay" className="section mb-section" aria-labelledby="mb-title">
     <div className="wrap">
@@ -106,7 +114,11 @@ export function MarinaBaySection() {
           </div>
           <span className="mb-circuit-info">4.927 KM <span aria-hidden="true">/</span> 19 TURNS</span>
         </div>
-        {opened ? <GameBoundary><Suspense fallback={<Briefing loading />}><MarinaBayGame /></Suspense></GameBoundary> : <Briefing onStart={() => setOpened(true)} />}
+        {opened ? <GameBoundary><Suspense fallback={<Briefing loading />}><MarinaBayGame onRecording={onRecording} /></Suspense></GameBoundary> : <Briefing onStart={() => setOpened(true)} />}
+        {opened && <div className="mb-replay">
+          <span>{canReplay ? 'Your recording is ready. Make a race print before you reload.' : 'Drive, then pause to replay your run and make a race print.'}</span>
+          {canReplay && <button className="mb-button mb-button-primary" type="button" onClick={event => onReplay(event.currentTarget)}>Replay your run <span aria-hidden="true">↗</span></button>}
+        </div>}
         <div className="mb-bottom-bar"><span>Full circuit layout. Forgiving arcade handling.</span><a href="https://github.com/bacinger/f1-circuits" target="_blank" rel="noopener noreferrer">Circuit data: F1 Circuits <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>

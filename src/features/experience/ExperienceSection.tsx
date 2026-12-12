@@ -26,6 +26,13 @@ export function ExperienceSection() {
             );
           })}
         </div>
+        <noscript>
+          {experience.map(entry => <article className="static-round" key={entry.position}>
+            <h3>{entry.title}</h3>
+            <p>{entry.organization} · {entry.time}</p>
+            <p>{entry.note}</p>
+          </article>)}
+        </noscript>
       </div>
     </section>
   );

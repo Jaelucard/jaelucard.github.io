@@ -7,6 +7,7 @@ export interface Project {
   round: string;
   title: string;
   category: string;
+  instrument: 'Timing' | 'Language' | 'Checks' | 'Events' | 'Light';
   media: ProjectMedia;
   description: string;
   role: string;

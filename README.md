@@ -2,6 +2,12 @@
 
 Personal portfolio at [jarrodlow.com](https://jarrodlow.com), inspired by Scuderia Ferrari race-weekend graphics. Built with Next.js, React and TypeScript.
 
+## Project Astra
+
+This local edition lives on `experiment/astra`. Open **Lap replay**, pause and switch rounds to see the same moment through all five projects. Or start a run at **Play**, drive and pause, then choose **Replay your run**. **Race print** draws a downloadable PNG in the browser. Only the original best time persists after reload.
+
+See the [design and engineering record](docs/astra/README.md), [before and after](docs/astra/compare.html) and [validation results](docs/astra/validation.md). The original baseline is `c057c7b92c80170ac3b853bbaa1dbda6d6116328`.
+
 ## Getting started
 
 Use Node.js 24 or newer and npm:
@@ -50,17 +56,19 @@ src/
     layout.tsx                       Site metadata, global styles and intro gate
     page.tsx                         Portfolio page and deployed intro asset availability
     App.tsx                          Portfolio sections, detail panel and intro controls
+    reference-lap.json/route.ts      Static simulated drive generated during export
   config/
     intro.ts                         Intro timing, media contract and pre-paint gate
   components/
     Navigation.tsx                   Top navigation, active scroll-spy and mobile menu drawer
-    Hero.tsx                         Introduction, headline and quick stats
-    Ticker.tsx                       Seamless scrolling text strip
-    DetailPanel.tsx                  Slide-over project details drawer
-    classification.css               Classification boards, experience disclosure and detail panel styles
+    Hero.tsx, poster.css             Race poster, driving trace, stats and replay link
+    Ticker.tsx                       Pausable scrolling text strip
+    DetailPanel.tsx, details.css     Project dialog and linked replay
+    classification.css               Classification boards and experience disclosure
     Footer.tsx                       Footer links, location and founding year
   features/
     launch-intro/                    First-visit cinematic, fallback and video-to-Hero handoff
+    lap/                             Recorder, reference driver, replay, five views and race print
     marina-bay/                      Full-layout 2D driving game, controls, scoring and renderer
     projects/
       projects.ts                    Project entries and their content
@@ -95,6 +103,8 @@ src/
 
 ## Common updates
 
+Each project carries an `instrument` key from [the project type](src/features/projects/types.ts). Keep it in sync with [the views](src/features/lap/Instruments.tsx) and [the row graphics](src/features/projects/InstrumentMark.tsx). Check the mobile round selector and project count copy when adding projects. Linked skills use the project stack and the documented spaCy reference.
+
 - **Add or edit a project:** update `src/features/projects/projects.ts`. `types.ts` lists the required fields. For an image, place a WebP file in `public/assets/projects/` and use an `/assets/projects/...` path, image dimensions and alt text in its `media` entry. A text cover uses `kind: 'cover'` and a subtitle.
 - **Update skills or experience:** edit `src/features/skills/skills.ts` or `src/features/experience/experience.ts`.
 - **Update the introduction or contact details:** edit `Hero.tsx`, `SkillsSection.tsx`, `ContactSection.tsx`, or `Footer.tsx` as appropriate. The about text is in `SkillsSection.tsx`, not the skills data file.
@@ -106,7 +116,7 @@ Run `npm test` and `npm run build` after changes to check the feature tests, Typ
 
 ## Cockpit launch intro
 
-The cockpit intro plays on homepage visits and reloads, with a fade from the neutral gear display into the Hero. Use `/?intro=1` or the footer's **Replay intro** button to replay it. The automatic intro respects reduced motion, Save-Data, anchor links and browser history restoration. Use `/?capture=hero` for a clean Hero capture without the navigation or scroll cue.
+The cockpit intro plays on homepage visits and reloads, with a fade from the neutral gear display into the Hero. Use `/?intro=1` or the footer's **Replay intro** button to replay it. The automatic intro respects reduced motion, Save-Data, anchor links and browser history restoration. Use `/?capture=hero` for a clean Hero capture without the navigation or action buttons.
 
 The build selects each viewport's render when its WebM, MP4 and WebP poster are present in `public/media/`. The required filenames and the handoff time are in `src/config/intro.ts`. With no render for a viewport, the portfolio plays the built-in animated sequence.
 

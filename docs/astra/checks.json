@@ -1,0 +1,552 @@
+[
+  {
+    "tag": "chromium-1440",
+    "errors": [],
+    "issues": [],
+    "axe": [
+      {
+        "state": "poster",
+        "version": "4.14.1",
+        "count": 26,
+        "review": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "state": "project1",
+        "version": "4.14.1",
+        "count": 23,
+        "review": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "state": "project2",
+        "version": "4.14.1",
+        "count": 22,
+        "review": [],
+        "violations": []
+      },
+      {
+        "state": "project3",
+        "version": "4.14.1",
+        "count": 24,
+        "review": [],
+        "violations": []
+      },
+      {
+        "state": "project4",
+        "version": "4.14.1",
+        "count": 23,
+        "review": [],
+        "violations": []
+      },
+      {
+        "state": "project5",
+        "version": "4.14.1",
+        "count": 23,
+        "review": [],
+        "violations": []
+      },
+      {
+        "state": "print",
+        "version": "4.14.1",
+        "count": 21,
+        "review": [],
+        "violations": []
+      },
+      {
+        "state": "paused",
+        "version": "4.14.1",
+        "count": 29,
+        "review": [
+          "color-contrast",
+          "label-content-name-mismatch"
+        ],
+        "violations": []
+      }
+    ]
+  },
+  {
+    "tag": "chromium-390",
+    "errors": [],
+    "issues": [
+      {
+        "state": "poster",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project1",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project2",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project3",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project4",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project5",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "print",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "paused",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      }
+    ],
+    "axe": [
+      {
+        "state": "poster",
+        "version": "4.14.1",
+        "count": 27,
+        "review": [
+          "color-contrast"
+        ],
+        "violations": []
+      },
+      {
+        "state": "project1",
+        "version": "4.14.1",
+        "count": 24,
+        "review": [
+          "color-contrast",
+          "label-content-name-mismatch"
+        ],
+        "violations": []
+      },
+      {
+        "state": "project2",
+        "version": "4.14.1",
+        "count": 23,
+        "review": [
+          "label-content-name-mismatch"
+        ],
+        "violations": []
+      },
+      {
+        "state": "project3",
+        "version": "4.14.1",
+        "count": 25,
+        "review": [
+          "label-content-name-mismatch"
+        ],
+        "violations": []
+      },
+      {
+        "state": "project4",
+        "version": "4.14.1",
+        "count": 24,
+        "review": [
+          "label-content-name-mismatch"
+        ],
+        "violations": []
+      },
+      {
+        "state": "project5",
+        "version": "4.14.1",
+        "count": 24,
+        "review": [
+          "label-content-name-mismatch"
+        ],
+        "violations": []
+      },
+      {
+        "state": "print",
+        "version": "4.14.1",
+        "count": 22,
+        "review": [
+          "label-content-name-mismatch"
+        ],
+        "violations": []
+      },
+      {
+        "state": "paused",
+        "version": "4.14.1",
+        "count": 29,
+        "review": [
+          "color-contrast",
+          "label-content-name-mismatch"
+        ],
+        "violations": []
+      }
+    ]
+  },
+  {
+    "tag": "chromium-320",
+    "errors": [],
+    "issues": [
+      {
+        "state": "poster",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            280,
+            295
+          ]
+        ]
+      },
+      {
+        "state": "project1",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            280,
+            295
+          ]
+        ]
+      },
+      {
+        "state": "project2",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            280,
+            295
+          ]
+        ]
+      },
+      {
+        "state": "project3",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            280,
+            295
+          ]
+        ]
+      },
+      {
+        "state": "project4",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            280,
+            295
+          ]
+        ]
+      },
+      {
+        "state": "project5",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            280,
+            295
+          ]
+        ]
+      },
+      {
+        "state": "print",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            280,
+            295
+          ]
+        ]
+      }
+    ],
+    "axe": []
+  },
+  {
+    "tag": "chromium-768",
+    "errors": [],
+    "issues": [],
+    "axe": []
+  },
+  {
+    "tag": "chromium-1024",
+    "errors": [],
+    "issues": [],
+    "axe": []
+  },
+  {
+    "tag": "chromium-1280",
+    "errors": [],
+    "issues": [],
+    "axe": []
+  },
+  {
+    "tag": "chromium-1920",
+    "errors": [],
+    "issues": [],
+    "axe": []
+  },
+  {
+    "tag": "webkit-1440",
+    "errors": [],
+    "issues": [],
+    "axe": []
+  },
+  {
+    "tag": "webkit-390",
+    "errors": [],
+    "issues": [
+      {
+        "state": "poster",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project1",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project2",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project3",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project4",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project5",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "print",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "paused",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      }
+    ],
+    "axe": []
+  },
+  {
+    "tag": "firefox-1440",
+    "errors": [],
+    "issues": [],
+    "axe": []
+  },
+  {
+    "tag": "firefox-390",
+    "errors": [],
+    "issues": [
+      {
+        "state": "poster",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project1",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project2",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project3",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project4",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "project5",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "print",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      },
+      {
+        "state": "paused",
+        "issues": [
+          [
+            "poster reveal in",
+            20,
+            350,
+            368
+          ]
+        ]
+      }
+    ],
+    "axe": []
+  }
+]

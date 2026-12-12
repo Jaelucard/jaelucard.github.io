@@ -13,12 +13,16 @@ export function Navigation() {
   const { scrolled, activeSection } = useNavScroll();
   const [menuOpen, setMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setMenuOpen(false);
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
     }
     function onPointerDown(event: PointerEvent) {
       if (!navRef.current?.contains(event.target as Node)) setMenuOpen(false);
@@ -43,12 +47,32 @@ export function Navigation() {
       className={`nav${scrolled ? ' scrolled' : ''}${menuOpen ? ' nav-open' : ''}`}
       id="nav"
       aria-label="Primary"
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false); }}
     >
       <div className="nav-identity">
         <LogoButton />
         <a className="nav-brand" href="#top" onClick={() => setMenuOpen(false)}>JAR<em>ROD</em></a>
       </div>
       <div className="nav-controls">
+        <a
+          className="nav-cta nav-cta-mobile"
+          href="#contact"
+          aria-current={activeSection === 'contact' ? 'location' : undefined}
+          onClick={() => setMenuOpen(false)}
+        >
+          Contact
+        </a>
+        <button
+          ref={toggleRef}
+          type="button"
+          className="nav-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="nav-menu"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span>{menuOpen ? 'Close' : 'Menu'}</span>
+        </button>
         <ul className="nav-links" id="nav-menu">
           {NAV_ITEMS.map(({ id, label }) => (
             <li key={id}>
@@ -72,24 +96,6 @@ export function Navigation() {
             </a>
           </li>
         </ul>
-        <a
-          className="nav-cta nav-cta-mobile"
-          href="#contact"
-          aria-current={activeSection === 'contact' ? 'location' : undefined}
-          onClick={() => setMenuOpen(false)}
-        >
-          Contact
-        </a>
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={menuOpen}
-          aria-controls="nav-menu"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span>{menuOpen ? 'Close' : 'Menu'}</span>
-        </button>
       </div>
     </nav>
   );

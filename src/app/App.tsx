@@ -13,6 +13,8 @@ import { ExperienceSection } from '../features/experience/ExperienceSection';
 import { LaunchIntro } from '../features/launch-intro/LaunchIntro';
 import { useIntroController } from '../features/launch-intro/useIntroController';
 import { MarinaBaySection } from '../features/marina-bay/MarinaBaySection';
+import type { Recordings, SaveRecording } from '../features/lap/telemetry';
+import { projects } from '../features/projects/projects';
 import { ProjectsSection } from '../features/projects/ProjectsSection';
 import type { Project } from '../features/projects/types';
 import { SkillsSection } from '../features/skills/SkillsSection';
@@ -25,11 +27,22 @@ export function App({ introMedia = emptyIntroMedia }: { introMedia?: IntroMedia 
   useReveal();
   const intro = useIntroController(introMedia);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [recording, setRecording] = useState<Recordings | null>(null);
+  // The car keeps moving after the line. Pausing on the next straight
+  // must never erase the lap the driver just finished.
+  const saveRun: SaveRecording = (frames, complete) => setRecording(previous =>
+    complete ? { lap: frames } : { ...previous, partial: frames });
+  const [startPlaying, setStartPlaying] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
-  function openProject(project: Project, trigger: HTMLButtonElement) {
+  function openProject(project: Project, trigger: HTMLButtonElement, play = false) {
     triggerRef.current = trigger;
+    setStartPlaying(play);
     setSelectedProject(project);
+  }
+
+  function replayLap(trigger: HTMLButtonElement) {
+    openProject(projects[0], trigger, true);
   }
 
   const phase = intro.run?.skipped ? 'skip' : intro.run?.phase;
@@ -47,14 +60,14 @@ export function App({ introMedia = emptyIntroMedia }: { introMedia?: IntroMedia 
       >
         <a className="skip-link" href="#main">Skip to content</a>
         <Navigation />
-        <Hero quoteIndex={quoteIndex} />
+        <Hero quoteIndex={quoteIndex} onReplay={replayLap} trace={recording?.lap ?? recording?.partial} />
         <main id="main" ref={intro.mainRef} tabIndex={-1}>
           <Ticker />
           <ProjectsSection onOpen={openProject} selectedId={selectedProject?.id ?? null} />
-          <SkillsSection />
+          <SkillsSection onOpen={openProject} />
           <ExperienceSection />
           <SpotifySection />
-          <MarinaBaySection />
+          <MarinaBaySection onRecording={saveRun} canReplay={!!recording} onReplay={replayLap} />
           <ContactSection />
         </main>
         <Footer onReplayIntro={intro.replay} />
@@ -63,6 +76,9 @@ export function App({ introMedia = emptyIntroMedia }: { introMedia?: IntroMedia 
       {selectedProject && (
         <DetailPanel
           project={selectedProject}
+          onSelect={setSelectedProject}
+          recording={recording}
+          startPlaying={startPlaying}
           trigger={triggerRef.current}
           onDismiss={() => setSelectedProject(null)}
         />

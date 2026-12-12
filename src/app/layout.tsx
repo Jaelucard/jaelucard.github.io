@@ -25,7 +25,24 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-poster.woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+        <noscript>
+          <style>{`
+            .hero .hero-play, .project-heading p, .classification-list, .skill-hint, button.chip,
+            .ticker, .nav-logo, .nav-toggle, .footer-replay, .mb-briefing button,
+            .mb-briefing .mb-control-summary, .mb-briefing .mb-small, .classification-open,
+            .radio-quote-cell, .nav-cta-mobile { display: none !important; }
+            .poster .cells { grid-template-columns: 1fr 1.5fr; }
+            @media (max-width: 720px) {
+              #nav { position: relative; display: block; }
+              #nav-menu { position: static; display: flex; flex-direction: row; flex-wrap: wrap; gap: 0 16px; padding: 0; justify-content: flex-start; }
+              #nav-menu li { border: none; display: block; }
+              #nav-menu a { font-size: 10px; letter-spacing: .07em; }
+              .hero { min-height: auto; padding-top: 50px; }
+            }
+          `}</style>
+        </noscript>
       </head>
       <body>{children}</body>
     </html>

@@ -16,8 +16,13 @@ html[data-capture='hero'] {
 }
 
 html[data-capture='hero'] .portfolio-content > :not(.hero),
-html[data-capture='hero'] .hero-scroll {
+html[data-capture='hero'] .poster-actions {
   display: none;
+}
+html[data-capture='hero'] .poster-desc,
+.launch-intro-hero-preview .poster-desc {
+  margin-inline: auto;
+  text-align: center;
 }
 
 html[data-capture='hero'] .poster.reveal {

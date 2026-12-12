@@ -86,6 +86,7 @@ img{ max-width: 100%; display: block; }
 
 /* ============ TYPE ROLES ============ */
 .display{
+  font-family: "Archivo Poster", var(--font-sans);
   font-weight: 900;
   font-stretch: 125%;
   text-transform: uppercase;
@@ -253,132 +254,9 @@ img{ max-width: 100%; display: block; }
   color: var(--white);
 }
 
-/* ============ HERO — POSTER FRAME ============ */
-.hero{
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  /* definite track so the poster's min(900px, 100%) resolves against the
-     viewport, not the poster's content width (which overflows on phones) */
-  grid-template-columns: 100%;
-  padding: 108px var(--pad) 76px;
-  position: relative;
-  background:
-    radial-gradient(120% 70% at 50% -10%, rgba(232,17,45,.05), transparent 60%),
-    var(--paper);
-}
-
-.poster{
-  position: relative;
-  container-type: inline-size;
-  width: min(900px, 100%);
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius-lg);
-  padding: clamp(28px, 5vw, 52px) 0 0;
-  text-align: center;
-}
-.poster-eyebrow{ padding-inline: 24px; text-indent: .32em; }
-
-/* hero title: scales with the frame width so it always fits inside it.
-   Measured: "JARROD" at wght 900 / wdth 125 is 5.47em wide, so
-   15.5cqw makes it span ~85% of the frame with even margins either side.
-   If you change the text, recompute: font-size = 85 / (text width in em). */
-.poster-title{
-  font-size: clamp(44px, 12.5vw, 140px);
-  font-size: 15.5cqw;
-  margin: clamp(16px, 3vw, 30px) auto;
-  color: var(--carbon);
-}
-
-.cells{
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line-dark);
-}
-.cell{
-  padding: 18px 12px 16px;
-  border-right: 1px solid var(--line-dark);
-  display: grid;
-  grid-template-rows: auto 1fr;
-  align-items: center;
-  gap: 6px;
-  justify-items: center;
-  min-width: 0;
-}
-.cell:last-child{ border-right: 0; }
-.cell-label{
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  text-indent: .24em;
-  color: var(--ink-muted);
-}
-.cell-value{
-  font-weight: 900;
-  font-stretch: 120%;
-  /* 3.7cqw scales with the poster frame: "HANGZHOU" is 7.59em wide, so at
-     the 900px frame it renders 253px inside a 276px cell. */
-  font-size: clamp(18px, 3.7cqw, 34px);
-  max-width: 100%;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.radio-quote-cell{
-  grid-template-rows: auto auto auto;
-  align-content: start;
-  gap: 5px;
-  min-height: 88px;
-}
-.radio-quote{
-  font-size: clamp(12px, 2.35cqw, 21px);
-  line-height: 1.18;
-  overflow-wrap: anywhere;
-}
-.radio-quote-case-sensitive{ text-transform: none; }
-.radio-speaker{
-  font-size: 11px;
-  color: var(--ink-muted);
-  letter-spacing: .04em;
-  line-height: 1.25;
-}
-
-@container (max-width: 620px){
-  .cell{ padding: 14px 8px 12px; gap: 4px; }
-  .cell-label{ font-size: 10px; letter-spacing: .14em; text-indent: .14em; }
-  .cell-value{ font-size: clamp(11px, 3.5cqw, 24px); }
-  .radio-quote-cell{ min-height: 78px; }
-  .radio-quote{ font-size: clamp(11px, 2.55cqw, 16px); }
-  .radio-speaker{ font-size: 10px; }
-}
-
-.poster-desc{
-  border-top: 1px solid var(--line-dark);
-  padding: 22px clamp(24px, 6vw, 64px) 28px;
-  padding-inline: max(clamp(24px, 6vw, 64px), calc((100% - 62ch) / 2));
-  font-size: 14.5px;
-  line-height: 1.75;
-  color: var(--ink-subtle);
-  text-wrap: balance;
-}
-
-.hero-scroll{
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 16px;
-  color: var(--ink-muted);
-  white-space: nowrap;
-  transition: color .2s;
-}
-.hero-scroll:hover{ color: var(--rosso-ink); }
-
 /* ============ TICKER ============ */
 .ticker{
+  position: relative;
   background: var(--rosso-surface);
   color: var(--white);
   overflow: hidden;
@@ -405,9 +283,20 @@ img{ max-width: 100%; display: block; }
 }
 .ticker span::after{ content: "·"; margin-left: 56px; opacity: .78; }
 @keyframes ticker{ to{ transform: translateX(-50%); } }
+.ticker button{
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44px;
+  border: none;
+  background: var(--rosso-deep);
+  color: white;
+  cursor: pointer;
+}
+.ticker button:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .ticker button { display: none; } }
 
 /* ============ SECTION HEADERS ============ */
-.section{ padding: clamp(72px, 10vw, 120px) 0; }
+.section{ padding: clamp(64px, 7.2vw, 100px) 0; }
 .section[id]{ scroll-margin-top: var(--nav-h); }
 .section-head{
   display: flex;
@@ -441,7 +330,7 @@ img{ max-width: 100%; display: block; }
 }
 .quali-poster .eyebrow{ text-indent: .32em; color: rgba(255,255,255,.88); }
 .quali-title{
-  font-size: clamp(36px, 11.5cqw, 140px);
+  font-size: clamp(28px, 8.2cqw, 104px);
   margin: 18px auto;
 }
 .quali-title em{ font-style: normal; color: var(--rosso); }
@@ -458,6 +347,17 @@ img{ max-width: 100%; display: block; }
   line-height: 1.8;
 }
 .quali-cols p + p{ margin-top: 12px; }
+.quali-cols p.profile-quote {
+  margin-top: 28px;
+  font-size: clamp(26px, 2.3vw, 34px);
+  line-height: 1.08;
+  font-weight: 820;
+  text-wrap: balance;
+  font-stretch: 112%;
+  color: var(--paper);
+}
+.profile-quote em { color: var(--rosso-light); font-style: normal; }
+.quali-poster .eyebrow { line-height: 1.6; }
 
 .skill-group{ border-top: 1px solid var(--line-light); padding: 16px 0 20px; }
 .skill-group:last-child{ border-bottom: 1px solid var(--line-light); }
@@ -471,6 +371,8 @@ img{ max-width: 100%; display: block; }
 }
 .chips{ display: flex; flex-wrap: wrap; gap: 8px; }
 .chip{
+  font-family: inherit;
+  line-height: 1.6;
   border: 1px solid var(--line-light);
   border-radius: 999px;
   padding: 6px 14px;
@@ -479,18 +381,62 @@ img{ max-width: 100%; display: block; }
   letter-spacing: .12em;
   text-transform: uppercase;
 }
+.quali-cols .skill-hint { margin: -6px 0 18px; }
+.skill-hint span, button.chip span, .skill-projects .mono { color: var(--rosso-light); }
+button.chip {
+  background: transparent;
+  color: white;
+  border-color: rgba(255,255,255,.65);
+  cursor: pointer;
+}
+button.chip:hover, button.chip[aria-expanded="true"] { background: white; color: var(--carbon); }
+button.chip:hover span, button.chip[aria-expanded="true"] span { color: var(--rosso-ink); }
+.skill-projects { margin-top: 12px; }
+.skill-projects button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  color: white;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+  cursor: pointer;
+  font: 650 15px var(--font-sans);
+}
+.skill-projects button:hover { color: var(--rosso-light); }
+.skill-projects button span:last-child { margin-left: auto; }
 
 /* ============ CONTACT — PIT WALL ============ */
 .contact{
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: calc(100svh - var(--nav-h) - 92px);
+  isolation: isolate;
+  overflow: hidden;
   background: var(--rosso-surface);
   color: var(--white);
   text-align: center;
 }
+.contact::before, .contact::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-conic-gradient(var(--rosso-deep) 0 25%, transparent 0 50%) 0 0 / 12vw 12vw;
+  transform: skewX(-22deg) scale(1.18);
+  mask-image: linear-gradient(100deg, black 0%, transparent 32%);
+}
+.contact::after { transform: rotate(180deg) skewX(-22deg) scale(1.18); }
 .contact :focus-visible{ outline-color: var(--white); }
 .contact .eyebrow{ text-indent: .32em; color: var(--white); }
 .contact-title{
-  font-size: clamp(48px, 11vw, 150px);
+  font-size: clamp(44px, 8.6vw, 116px);
   margin: 18px auto 28px;
+  text-wrap: balance;
 }
 .contact-btn{
   display: inline-flex;
@@ -580,6 +526,8 @@ a.contact-mail:hover{ text-decoration-color: var(--white); }
 
 @media (max-width: 720px){
   :root{ --nav-h: 64px; }
+  html { scrollbar-gutter: auto; }
+  .contact { min-height: 70svh; }
   .nav{ flex-wrap: nowrap; padding-block: 8px; }
   .nav-brand{ min-height: 44px; }
   .nav-controls{ gap: 8px; }
@@ -633,6 +581,16 @@ a.contact-mail:hover{ text-decoration-color: var(--white); }
   .nav-controls{ gap: 6px; }
   .nav-cta-mobile,
   .nav-toggle{ padding-inline: 10px; }
+}
+/* Static caps from the same Archivo file. Preserve the print weight in
+   engines that ignore the weight axis of a stretched variable face. */
+@font-face {
+  font-family: 'Archivo Poster';
+  src: url('/assets/fonts/archivo-poster.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-display: swap;
 }
 @font-face {
   font-family: Archivo;

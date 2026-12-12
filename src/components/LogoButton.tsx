@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+export const monogram = 'M0 0H484V221.849L676 83.918V276L328 526L0 313V192H156V228.298L220 269.859V156H0ZM48 48H328V468.767L48 286.938V240H108V254.36L268 358.262V108H48ZM376 48H436V315.434L628 177.503V251.381L376 432.415Z';
+
 export function LogoButton() {
   const [rotation, setRotation] = useState(0);
 
@@ -23,7 +25,7 @@ export function LogoButton() {
         <path
           fill="currentColor"
           fillRule="evenodd"
-          d="M0 0H484V221.849L676 83.918V276L328 526L0 313V192H156V228.298L220 269.859V156H0ZM48 48H328V468.767L48 286.938V240H108V254.36L268 358.262V108H48ZM376 48H436V315.434L628 177.503V251.381L376 432.415Z"
+          d={monogram}
         />
       </svg>
     </button>

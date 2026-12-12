@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
+import { createRecorder, type SaveRecording } from '../lap/telemetry';
 import { createRenderer } from './renderer';
 import { CHECKPOINT_COUNT, INPUT_IDLE, SIMULATION_STEP, createGame, formatLapTime, resetGame, updateGame } from './simulation';
 import type { GameState, InputState } from './simulation';
@@ -28,7 +29,8 @@ const KEY_ACTION: Record<string, Action> = {
 };
 const ACTIONS: Action[] = ['throttle', 'brake', 'left', 'right'];
 
-export default function MarinaBayGame() {
+export default function MarinaBayGame({ onRecording }: { onRecording: SaveRecording }) {
+  const reportRun = useEffectEvent(onRecording);
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gameRef = useRef<GameState | null>(null);
@@ -39,11 +41,14 @@ export default function MarinaBayGame() {
   const [announcement, setAnnouncement] = useState('Circuit ready. Hold W to accelerate.');
   const [unavailable, setUnavailable] = useState(false);
 
-  useEffect(() => {
+  // The lazy game mounts on demand. Bind input before the first focusable
+  // frame, otherwise an immediate keydown can precede the listeners.
+  useLayoutEffect(() => {
     const canvas = canvasRef.current;
     const host = hostRef.current;
     if (!canvas || !host) return;
     const game = gameRef.current ??= createGame(readBestLap());
+    const recorder = createRecorder(game, reportRun);
     let renderer: ReturnType<typeof createRenderer>;
     try { renderer = createRenderer(canvas); }
     catch { setUnavailable(true); return; }
@@ -92,6 +97,7 @@ export default function MarinaBayGame() {
       previousTime = now;
       while (accumulator >= SIMULATION_STEP) {
         updateGame(game, input, SIMULATION_STEP);
+        recorder.observe(input);
         accumulator -= SIMULATION_STEP;
       }
       renderer.draw(game);
@@ -102,6 +108,7 @@ export default function MarinaBayGame() {
       clearInput();
       if (!running) return;
       running = false;
+      recorder.publish();
       cancelAnimationFrame(frameId);
       accumulator = 0;
       previousTime = 0;
@@ -137,7 +144,9 @@ export default function MarinaBayGame() {
     const controller: Controller = {
       pause, resume,
       restart() {
+        recorder.publish();
         resetGame(game);
+        recorder.reset();
         accumulator = 0;
         previousTime = 0;
         renderer.draw(game);
@@ -201,7 +210,9 @@ export default function MarinaBayGame() {
           let remaining = Math.min(seconds, 600);
           while (remaining > 1e-9) {
             const dt = Math.min(remaining, SIMULATION_STEP);
-            updateGame(game, debugInput, dt); remaining -= dt;
+            updateGame(game, debugInput, dt);
+            recorder.observe(debugInput);
+            remaining -= dt;
           }
           renderer.draw(game); publish(true);
         },

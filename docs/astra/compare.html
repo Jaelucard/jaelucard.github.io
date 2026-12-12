@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarrod Low · Original and Astra</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 var(--font-sans, system-ui, sans-serif);color:var(--foreground, #141212)}
+main{max-width:1080px;margin:0 auto}
+.controls,nav,figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.controls{flex-wrap:wrap}
+button,select{font:inherit;font-weight:600;color:inherit;min-height:38px;padding:5px 12px;border-radius:var(--radius, 6px);cursor:pointer;background:transparent;border:1px solid var(--border,#bbb)}
+select{background:var(--background,#fff)}
+button[aria-pressed="true"]{background:var(--foreground,#141212);color:var(--background,#fff);border-color:transparent}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ring,#b50e22);outline-offset:2px}
+figure{margin:14px 0 0}
+figcaption{margin:0 0 5px}
+figcaption span{font:12px/1.35 var(--font-mono, monospace);opacity:.76}
+.pair{display:grid;grid-template-columns:minmax(0,3.4626fr) minmax(0,1fr);gap:10px;align-items:start}
+img,a{display:block;width:100%;height:auto}
+img{outline:1px solid var(--border,#ddd);outline-offset:-1px}
+[data-size=desktop] .mobile,[data-size=mobile] .desktop{display:none}
+[data-size=desktop] .pair,[data-size=mobile] .pair{grid-template-columns:minmax(0,1fr)}
+[data-size=mobile] article:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:644px;margin:0 auto}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 27px}
+h2{font-size:15px;margin:18px 0 4px;padding-top:12px;border-top:1px solid var(--border,#ddd)}
+h3{font-size:13px;margin:0 0 4px;font-weight:500;opacity:.85}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) 52px;gap:6px;align-items:center;font-size:12px;line-height:1.7;font-variant-numeric:tabular-nums}
+.row strong{text-align:right;font-weight:600}
+i{display:block;height:9px;background:var(--chart-2,#62605c);border-radius:2px}
+.row+.row i{background:var(--chart-1,#d40e28)}
+small{display:block;font-size:12px;margin-top:9px;opacity:.8}
+@media(max-width:540px){
+  button,select{font-size:13px;padding-inline:9px}
+  .charts{grid-template-columns:1fr}
+  .pair{gap:5px}
+  [data-size=mobile] figcaption span{display:none}
+}
+@media(max-width:450px){select,nav{width:100%}button{flex:1}figcaption{font-size:13px}}
+body{padding:20px} @media(max-width:540px){body{padding:10px}}
+</style>
+</head>
+<body>
+<main data-size="both">
+<div class="controls">
+<nav aria-label="Compare views"><button aria-pressed="true">Opening</button><button aria-pressed="false">Projects</button><button aria-pressed="false">Round 01</button></nav>
+<select aria-label="Screen size">
+<option value="both">Desktop + phone</option>
+<option value="desktop">Desktop only</option>
+<option value="mobile">Phone only</option>
+</select>
+</div>
+<article aria-label="Opening">
+<figure><figcaption><strong>Original</strong><span>c057c7b</span></figcaption>
+<div class="pair"><a class="desktop" href="images/original-desktop.png"><img class="desktop" width="1440" height="900" src="images/original-desktop.png" alt="Original · Jarrod Low, opening poster · desktop"></a><a class="mobile" href="images/original-mobile.png"><img class="mobile" width="390" height="844" src="images/original-mobile.png" alt="Original · Jarrod Low, opening poster · mobile"></a></div></figure>
+<figure><figcaption><strong>Astra</strong><span>experiment/astra</span></figcaption>
+<div class="pair"><a class="desktop" href="images/astra-desktop.png"><img class="desktop" width="1440" height="900" src="images/astra-desktop.png" alt="Astra · Jarrod Low, opening poster · desktop"></a><a class="mobile" href="images/astra-mobile.png"><img class="mobile" width="390" height="844" src="images/astra-mobile.png" alt="Astra · Jarrod Low, opening poster · mobile"></a></div></figure>
+</article>
+<article aria-label="Projects" hidden>
+<figure><figcaption><strong>Original</strong><span>c057c7b</span></figcaption>
+<div class="pair"><a class="desktop" href="images/original-desktop-projects.png"><img class="desktop" width="1440" height="900" src="images/original-desktop-projects.png" alt="Original · Five project rows · desktop"></a><a class="mobile" href="images/original-mobile-projects.png"><img class="mobile" width="390" height="844" src="images/original-mobile-projects.png" alt="Original · Five project rows · mobile"></a></div></figure>
+<figure><figcaption><strong>Astra</strong><span>experiment/astra</span></figcaption>
+<div class="pair"><a class="desktop" href="images/astra-desktop-projects.png"><img class="desktop" width="1440" height="900" src="images/astra-desktop-projects.png" alt="Astra · Five project rows · desktop"></a><a class="mobile" href="images/astra-mobile-projects.png"><img class="mobile" width="390" height="844" src="images/astra-mobile-projects.png" alt="Astra · Five project rows · mobile"></a></div></figure>
+</article>
+<article aria-label="Round 01" hidden>
+<figure><figcaption><strong>Original</strong><span>c057c7b</span></figcaption>
+<div class="pair"><a class="desktop" href="images/original-desktop-detail.png"><img class="desktop" width="1440" height="900" src="images/original-desktop-detail.png" alt="Original · F1 Dashboard project details · desktop"></a><a class="mobile" href="images/original-mobile-detail.png"><img class="mobile" width="390" height="844" src="images/original-mobile-detail.png" alt="Original · F1 Dashboard project details · mobile"></a></div></figure>
+<figure><figcaption><strong>Astra</strong><span>experiment/astra</span></figcaption>
+<div class="pair"><a class="desktop" href="images/astra-desktop-detail.png"><img class="desktop" width="1440" height="900" src="images/astra-desktop-detail.png" alt="Astra · F1 Dashboard project details · desktop"></a><a class="mobile" href="images/astra-mobile-detail.png"><img class="mobile" width="390" height="844" src="images/astra-mobile-detail.png" alt="Astra · F1 Dashboard project details · mobile"></a></div></figure>
+</article>
+<h2>Largest contentful paint</h2>
+<div class="charts"><section><h3>Desktop · 1440 × 900</h3><div class="row"><span>Original</span><i aria-hidden="true" style="width:71.42857142857143%"></i><strong>100 ms</strong></div><div class="row"><span>Astra</span><i aria-hidden="true" style="width:91.42857142857143%"></i><strong>128 ms</strong></div></section><section><h3>Phone · 390 × 844</h3><div class="row"><span>Original</span><i aria-hidden="true" style="width:71.42857142857143%"></i><strong>100 ms</strong></div><div class="row"><span>Astra</span><i aria-hidden="true" style="width:88.57142857142858%"></i><strong>124 ms</strong></div></section></div>
+<small>Median of five cold loads per edition and size. Local Chromium at 1× density, reduced motion, intro skipped.</small>
+</main>
+<script>
+const main = document.querySelector('main');
+const buttons = Array.from(document.querySelectorAll('nav button'));
+const views = Array.from(document.querySelectorAll('article'));
+buttons.forEach((button, index) => button.addEventListener('click', () => {
+  buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
+  views.forEach((item, i) => item.hidden = i !== index);
+}));
+document.querySelector('select').addEventListener('change', event => {
+  main.dataset.size = event.target.value;
+});
+</script>
+</body>
+</html>

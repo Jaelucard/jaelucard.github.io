@@ -1,0 +1,104 @@
+[
+  {
+    "width": 1440,
+    "dpr": 1,
+    "port": 4174,
+    "intro": [
+      "singapore-neutral-720p-intro-desktop.webm",
+      true
+    ],
+    "readyMs": 7423,
+    "media": [
+      [
+        "spotify-logo-white.39_5c8mh6ston.svg",
+        4519
+      ],
+      [
+        "singapore-wheel-720p-intro-poster-desktop.webp",
+        45426
+      ],
+      [
+        "singapore-neutral-720p-intro-desktop.webm",
+        554050
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "dpr": 1,
+    "port": 4173,
+    "intro": [
+      "singapore-neutral-720p-intro-desktop.webm",
+      true
+    ],
+    "readyMs": 7281,
+    "asset": "23-960.webp",
+    "media": [
+      [
+        "spotify-logo-white.39_5c8mh6ston.svg",
+        4519
+      ],
+      [
+        "singapore-wheel-720p-intro-poster-desktop.webp",
+        45426
+      ],
+      [
+        "singapore-neutral-720p-intro-desktop.webm",
+        554050
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "dpr": 3,
+    "port": 4174,
+    "intro": [
+      "singapore-neutral-720p-intro-mobile.webm",
+      true
+    ],
+    "readyMs": 7178,
+    "media": [
+      [
+        "spotify-logo-white.39_5c8mh6ston.svg",
+        4519
+      ],
+      [
+        "singapore-wheel-720p-intro-poster-mobile.webp",
+        28966
+      ],
+      [
+        "singapore-neutral-720p-intro-mobile.webm",
+        486235
+      ]
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "dpr": 3,
+    "port": 4173,
+    "intro": [
+      "singapore-neutral-720p-intro-mobile.webm",
+      true
+    ],
+    "readyMs": 7274,
+    "asset": "23-1296.webp",
+    "media": [
+      [
+        "spotify-logo-white.39_5c8mh6ston.svg",
+        4519
+      ],
+      [
+        "singapore-wheel-720p-intro-poster-mobile.webp",
+        28966
+      ],
+      [
+        "singapore-neutral-720p-intro-mobile.webm",
+        486235
+      ]
+    ],
+    "errors": []
+  }
+]

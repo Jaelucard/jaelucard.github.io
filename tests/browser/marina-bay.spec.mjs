@@ -221,6 +221,23 @@ test('development: an automated driver completes the entire circuit and the best
   const best = section.locator('.mb-lap-records > div').first().locator('dd');
   await expect(best).not.toHaveText('--:--.---');
   const bestText = await best.textContent();
+  // Pause just into the next straight. The short follow-on run must
+  // not overwrite the valid lap as focus moves to the replay button.
+  await page.evaluate(() => {
+    const driver = window.__MARINA_BAY_GAME__;
+    driver.setInput({ throttle: true });
+    driver.advance(0.6);
+  });
+  await section.getByRole('button', { name: 'Resume lap', exact: true }).click();
+  await page.keyboard.press('p');
+  await section.getByRole('button', { name: 'Replay your run' }).click();
+  const recording = page.getByLabel('Recording', { exact: true });
+  await expect(recording).toHaveValue('lap');
+  const position = page.getByRole('slider', { name: 'Replay position' });
+  expect(Number(await position.getAttribute('max'))).toBeGreaterThan(900);
+  await recording.selectOption('partial');
+  expect(Number(await position.getAttribute('max'))).toBeLessThan(100);
+  await page.keyboard.press('Escape');
   await section.getByRole('button', { name: 'Resume lap', exact: true }).click();
   await capture(page, testInfo, 'automated-complete-lap');
   await page.reload({ waitUntil: 'domcontentloaded' });

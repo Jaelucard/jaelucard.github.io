@@ -50,6 +50,17 @@
 .mb-circuit-info > span { margin-inline: 8px; color: #7b9094; }
 
 .mb-board { display: grid; grid-template-columns: minmax(0, 1fr) 248px; }
+.mb-replay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #1b292c;
+  font-size: 14px;
+}
+.mb-replay .mb-button { width: auto; padding-inline: 18px; gap: 12px; }
 .mb-board-playing { grid-template-areas: "stage telemetry" "controls telemetry" "help telemetry"; }
 .mb-board-playing > .mb-stage { grid-area: stage; }
 .mb-board-playing > .mb-telemetry { grid-area: telemetry; }

@@ -42,7 +42,6 @@ export function RadioQuote({ fixedIndex }: { fixedIndex?: number }) {
         <>
           <span
             className={`cell-value radio-quote${'preserveCase' in quote && quote.preserveCase ? ' radio-quote-case-sensitive' : ''}`}
-            aria-label={`F1 radio quote: ${quote.text}, ${quote.speaker}`}
           >
             “{quote.text}”
           </span>
