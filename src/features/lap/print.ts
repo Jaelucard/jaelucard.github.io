@@ -1,4 +1,5 @@
 import { monogram } from '../../components/LogoButton';
+import { carImage, currentCar, monzaStars } from '../garage/cars';
 import { TRACK } from '../marina-bay/track';
 import { clock, speedKmh } from './signals';
 import type { Frame } from './telemetry';
@@ -11,7 +12,8 @@ const carbon = '#141212';
 // Neither the driver's trace nor the resulting PNG ever leaves the browser.
 export async function makePrint(frames: Frame[], own: boolean): Promise<Blob> {
   const car = new Image();
-  car.src = '/assets/23-2172.webp';
+  const selection = currentCar();
+  car.src = carImage(selection, 1800);
   await Promise.all([car.decode(), document.fonts.load('900 120px Archivo'), document.fonts.load('600 24px "IBM Plex Mono"')]);
   const canvas = document.createElement('canvas');
   canvas.width = 1500;
@@ -49,7 +51,7 @@ export async function makePrint(frames: Frame[], own: boolean): Promise<Blob> {
   ctx.fill(logo, 'evenodd');
   ctx.restore();
   label('JARROD LOW   /   ARCADE CLUB', 202, 117);
-  label('01°17′ N   103°51′ E', 1420, 117, 'right');
+  label('SINGAPORE   /   01°17′ N   103°51′ E', 1420, 117, 'right');
   ctx.fillRect(80, 175, 1340, 3);
   display('MARINA', 65, 450, 1370, 232);
   ctx.fillStyle = red;
@@ -82,12 +84,12 @@ export async function makePrint(frames: Frame[], own: boolean): Promise<Blob> {
   }
   ctx.save();
   ctx.translate(38, 833);
-  ctx.scale(1424 / car.naturalWidth, 1424 / car.naturalWidth);
-  ctx.drawImage(car, 0, 0);
-  ctx.translate(1451, 360);
-  ctx.transform(.186, -.017, -.04, .202, 0, 0);
-  ctx.fillStyle = paper;
-  ctx.fill(logo, 'evenodd');
+  ctx.scale(1424 / 2172, 1424 / 2172);
+  ctx.drawImage(car, 0, 0, 2172, 724);
+  if (selection.id === 'sf26-monza') {
+    ctx.fillStyle = 'white';
+    ctx.fill(new Path2D(monzaStars));
+  }
   ctx.restore();
 
   ctx.fillStyle = carbon;
@@ -115,7 +117,7 @@ export async function makePrint(frames: Frame[], own: boolean): Promise<Blob> {
   ctx.fill();
   ctx.restore();
   ctx.fillRect(80, 1870, 1340, 2);
-  label('SINGAPORE   /   MARINA BAY', 80, 1945);
+  label(`${selection.year}   /   FERRARI ${selection.model.toUpperCase()}`, 80, 1945);
   label('JARRODLOW.COM', 1420, 1945, 'right');
   return new Promise((resolve, reject) => canvas.toBlob(blob => {
     if (blob) resolve(blob);

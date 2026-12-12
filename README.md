@@ -4,7 +4,7 @@ Personal portfolio at [jarrodlow.com](https://jarrodlow.com), inspired by Scuder
 
 ## Project Astra
 
-This local edition lives on `experiment/astra`. Open **Lap replay**, pause and switch rounds to see the same moment through all five projects. Or start a run at **Play**, drive and pause, then choose **Replay your run**. **Race print** draws a downloadable PNG in the browser. Only the original best time persists after reload.
+This local edition lives on `experiment/astra`. Open **Lap replay**, pause and switch rounds to see the same moment through all five projects. Or start a run at **Play**, drive and pause, then choose **Replay your run**. Refresh to see the next of [seven Ferraris](docs/astra/artwork.md), or use the two arrows above the car. **Race print** draws the selected Ferrari and your recording in a downloadable PNG. The lap recording clears on reload. The browser stores the best time locally and the car ID for the tab session.
 
 See the [design and engineering record](docs/astra/README.md), [before and after](docs/astra/compare.html) and [validation results](docs/astra/validation.md). The original baseline is `c057c7b92c80170ac3b853bbaa1dbda6d6116328`.
 
@@ -43,6 +43,7 @@ public/
   assets/
     favicon.svg                      Browser tab icon (vector path)
     og.png                           Social sharing preview image
+    cars/                            Seven Ferrari illustrations in four WebP sizes
     projects/                        Project images in WebP format
     marina-bay/                      Original circuit GeoJSON and MIT source notice
 docs/
@@ -68,6 +69,7 @@ src/
     Footer.tsx                       Footer links, location and founding year
   features/
     launch-intro/                    First-visit cinematic, fallback and video-to-Hero handoff
+    garage/                          Car selection and shared SF-26 artwork
     lap/                             Recorder, reference driver, replay, five views and race print
     marina-bay/                      Full-layout 2D driving game, controls, scoring and renderer
     projects/

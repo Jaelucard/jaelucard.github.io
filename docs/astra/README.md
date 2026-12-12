@@ -2,6 +2,8 @@
 
 [Open Astra](http://127.0.0.1:4173/) · [Skip the film](http://127.0.0.1:4173/#top) · [Compare the original](http://127.0.0.1:4174/) · [Screenshot viewer](compare.html) · [Validation](validation.md) · [Artwork](artwork.md)
 
+**Pick a Ferrari.** The F2004 opens a fresh session. Refresh once for the SF-26 Monza, again for the SF-24. The 375 F1, Dino 246 F1, F2007 and 312 T2 follow. Use the arrows above the car to go in either direction without reloading or losing a run. The selected car appears on the race print.
+
 **Start with a mistake.** Open **Lap replay**, pause, choose **03 Checks**, then select **Stale call** and **Next failure**. Look at **04 Events** to see the controls at that moment. Switch to **01 Timing** to find it on the circuit. Move to **05 Light**, choose **Long** and drag the speed graph to the end. Every view follows the same drive.
 
 You can bring your own evidence. Choose **Drive your own**, start the game, accelerate and steer, then pause with **P** or the on-screen button. **Replay your run** works even after a short drive. **Race print** draws a [souvenir](images/marina-bay.png) from that recording. Save it before reloading. Return to the top and the air around the car has changed.
@@ -36,7 +38,9 @@ That is my contribution to Jarrod’s portrait. A single observation can be draw
 | Give each project an independent miniature app | Five unrelated toys would need separate explanations and maintenance. Several would risk suggesting access to models, hardware or services the site does not have. |
 | **One lap, five views** | A common clock gives switching a purpose. An existing, tested simulator supplies the data. A visitor can use the whole page conventionally, investigate the reference drive, or make a new one. |
 
-The name now fills the space that enclosed it. The car overlaps its lower edge and carries the original JL mark. **23** echoes the existing Seasons cell. On a phone the radio gets a full row. The classification keeps its restrained purple distinction. Buttons marked ↗ in the profile connect a skill to an explicit project stack or description. The finish pattern behind contact is the last visual beat. [Asset provenance and prompt](artwork.md) explain the only generated illustration.
+The first study placed an original number 23 car across the name. Jarrod asked for the framed profile back and specified seven Ferraris. I tried both placements. Resting the tyres on the upper rule keeps the name unobstructed and leaves the actions next to the introduction. The car and its airflow can cross the frame while the text stays still. On a phone the radio gets a full row. [Artwork and sources](artwork.md) cover the series.
+
+The classification keeps its restrained purple distinction. Buttons marked ↗ in the profile connect a skill to an explicit project stack or description. The finish pattern behind contact is the last visual beat.
 
 ## Engineering
 
@@ -54,6 +58,8 @@ The site still builds as a Next.js 16.4.6 static export with React and TypeScrip
 | 03 · LLM Eval Lab | Reproducible regression checks | Corrupt a scripted call with the wrong speed unit or a one-second lag. Compare parsed fields against the selected sample and jump to an actual failure. A stale sample can still pass if the facts agree. |
 | 04 · TetriSH | Replaying an event stream | Step through signed steering, pedals and speed in 100 ms samples. This is a sampled log, so very brief input changes can fall between samples. |
 | 05 · Aura Wall | Motion across nine panels | A masked SVG converts position into light and speed into glow radius. Long exposure retains the path. No camera is used. |
+
+**Keep one car for one visit.** The [selector](../../src/features/garage/cars.ts) advances in the requested order, once per document load. It remembers the ID in session storage, falling back to the history entry if storage is unavailable. An in-memory selection keeps the intro, [profile](../../src/components/Hero.tsx) and [print](../../src/features/lap/print.ts) in sync. The manual controls wrap, announce the new model and update the next starting point. A reserved 3∶1 space keeps the nameplate in place. Without scripting the static page shows an F2004 and hides the selector.
 
 **Make it leave a trace.** The [poster](../../src/components/Hero.tsx) uses peak speed and two steering samples to reshape its 14 curves. The [print](../../src/features/lap/print.ts) draws 25 profiles from the selected recording on a local canvas. Time sets horizontal position. Speed sets height and steering separates the strokes. The map and peak speed refer to that same run. The browser revokes the temporary download URL when the print closes.
 

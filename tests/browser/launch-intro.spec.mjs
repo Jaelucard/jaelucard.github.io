@@ -43,6 +43,8 @@ test('capture framing, anchor links and reduced motion bypass playback', async (
   await expect(page.getByRole('heading', { name: 'JARROD' })).toBeVisible();
   await expect(page.locator('#nav')).toBeHidden();
   await expect(page.locator('.hero-scroll')).toBeHidden();
+  await expect(page.locator('.car-caption b')).toBeVisible();
+  await expect(page.locator('.car-caption button:visible')).toHaveCount(0);
   await expect(intro(page)).toHaveCount(0);
 
   await page.goto('/#projects');

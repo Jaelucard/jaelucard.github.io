@@ -1,4 +1,5 @@
-/* A race poster set from the width of the name, including the overprint. */
+/* The framed profile and the car share a centre line. Reserve the garage
+   space before hydration so changing the illustration never moves the text. */
 .hero {
   scroll-margin-top: 4px;
   position: relative;
@@ -7,20 +8,26 @@
   align-items: center;
   justify-items: center;
   min-height: calc(100svh - 4px);
-  padding: calc(var(--nav-h) + clamp(30px, 5svh, 62px)) var(--pad) clamp(34px, 5svh, 68px);
+  padding: calc(var(--nav-h) + clamp(18px, 3svh, 36px)) var(--pad) clamp(16px, 2.8svh, 38px);
   overflow: clip;
 }
 .poster {
   container-type: inline-size;
-  width: min(100%, 1170px, max(890px, 132svh));
+  width: min(100%, 940px, max(690px, 130svh - 180px));
   text-align: center;
+}
+.nameplate {
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  padding-top: clamp(37px, 6.6cqw, 68px);
+  padding-bottom: clamp(22px, 3.6svh, 38px);
 }
 .poster-eyebrow {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: .85em;
-  font-size: clamp(11px, 1.12cqw, 14px);
+  font-size: clamp(11px, 1.24cqw, 13px);
   font-weight: 700;
   line-height: 1.3;
 }
@@ -34,31 +41,56 @@
   margin-inline: .45em;
 }
 .poster-title {
-  margin: clamp(16px, 2.1cqw, 26px) 0 0;
-  font-size: 18.4cqw;
+  margin: clamp(18px, 2.8svh, 30px) 0;
+  font-size: 15.5cqw;
   line-height: .82;
   letter-spacing: -.028em;
   text-indent: -.028em;
 }
+.garage { position: relative; margin-bottom: -4.4cqw; }
 .illustration {
   position: relative;
-  width: 78%;
-  margin: -7cqw auto 0;
+  width: 83%;
+  margin-inline: auto;
+  aspect-ratio: 3;
   isolation: isolate;
 }
-.illustration img { width: 100%; height: auto; position: relative; }
-.car-mark {
-  position: absolute;
-  left: 66%;
-  top: 50.5%;
-  width: 5.8%;
-  transform: rotate(-5deg) skewX(-16deg) scaleY(1.12);
-  opacity: .93;
+.illustration img, .nose-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.car-unavailable { display: block; padding-top: 12%; }
+.car-caption {
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  font-size: 12px;
 }
+.car-caption b {
+  color: var(--rosso-ink);
+  margin-right: .95em;
+  padding-right: .95em;
+  border-right: 1px solid var(--line-dark);
+}
+.car-caption button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  color: var(--carbon);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.car-caption button:hover { color: var(--rosso-ink); }
+.car-caption svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+.car-caption span { min-width: 23em; }
 .illustration::before {
   content: '';
   position: absolute;
-  inset: 80% -3% -4% -3%;
+  inset: 78% -3% -4% -3%;
   background: radial-gradient(ellipse closest-side, #1b161580, #32232229 69%, transparent);
   transform: rotate(-2.25deg);
   filter: blur(5px);
@@ -81,13 +113,10 @@
     100% { stroke-dashoffset: -700; opacity: 0; }
   }
 }
-.poster-info { width: min(94%, 1010px); margin: clamp(22px, 3.3cqw, 42px) auto 0; }
-@media (max-width: 720px) { .poster-desc { margin-inline: auto; } }
 .cells {
   display: grid;
-  grid-template-columns: .68fr 1.18fr 1.5fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-block: 1px solid var(--line-dark);
-  padding-block: clamp(14px, 1.7cqw, 20px);
 }
 .cell {
   display: flex;
@@ -96,7 +125,7 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding-inline: 12px;
+  padding: clamp(13px, 1.9svh, 20px) 10px;
 }
 .cell + .cell { border-left: 1px solid var(--line-dark); }
 .cell-label {
@@ -109,7 +138,7 @@
 }
 .cell-value {
   font-family: "Archivo Poster", var(--font-sans);
-  font-size: clamp(18px, 2.75cqw, 33px);
+  font-size: clamp(18px, 3.5cqw, 33px);
   font-weight: 900;
   font-stretch: 120%;
   text-transform: uppercase;
@@ -117,34 +146,27 @@
 }
 .radio-quote-cell { gap: 4px; min-height: 63px; }
 .radio-quote {
-  font-size: clamp(14px, 1.68cqw, 20px);
+  font-size: clamp(14px, 2.05cqw, 20px);
   line-height: 1.12;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 .radio-quote-case-sensitive { text-transform: none; font-family: var(--font-sans); }
 .radio-speaker { color: var(--ink-subtle); line-height: 1.2; }
-.poster-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 32px;
-  margin-top: clamp(22px, 2.6cqw, 32px);
-}
 .poster-desc {
-  max-width: 59ch;
-  text-align: left;
-  font-size: clamp(15px, 1.43cqw, 17px);
+  max-width: min(63ch, 90%);
+  margin: clamp(16px, 2.2svh, 24px) auto;
+  font-size: clamp(15px, 1.73cqw, 16px);
   line-height: 1.55;
   color: var(--ink-subtle);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
-.poster-actions { display: flex; gap: 12px; flex-shrink: 0; }
+.poster-actions { display: flex; gap: 12px; justify-content: center; }
 .poster-actions > * {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 50px;
+  min-height: 44px;
   gap: 11px;
   border: 1px solid var(--carbon);
   padding: 0 clamp(18px, 2.25cqw, 28px);
@@ -165,30 +187,43 @@
 .hero-scroll span { font: 500 21px/1 var(--font-sans); transition: transform .2s; }
 .hero-scroll:hover span { transform: translateY(3px); }
 .poster-actions > :hover { background: var(--carbon); border-color: var(--carbon); color: white; }
-@container (max-width: 880px) {
-  .poster-info { width: 100%; }
-  .poster-foot { flex-direction: column; gap: 22px; }
-  .poster-desc { text-align: center; text-wrap: balance; }
-  .illustration { width: 86%; }
+@container (max-width: 780px) {
   .cell-label { font-size: 10px; letter-spacing: .15em; }
 }
 @container (max-width: 620px) {
+  .nameplate { padding-bottom: 24px; }
+  .garage { margin-bottom: -6cqw; }
+  .car-caption { font-size: 11px; letter-spacing: .08em; }
+  .car-caption span { min-width: min(22em, calc(100% - 88px)); }
   .poster-eyebrow { font-size: clamp(9px, 2.5cqw, 11px); letter-spacing: .2em; gap: .5em; }
   .poster-eyebrow::before, .poster-eyebrow::after { width: 11px; }
-  .poster-title { margin-top: 6cqw; }
-  .illustration { width: 104%; margin-inline: -2%; margin-top: -4cqw; }
-  .poster-info { margin-top: 8cqw; }
+  .poster-title { font-size: 16cqw; margin-block: 6cqw; }
+  .illustration { width: 104%; margin-inline: -2%; }
   .cells { grid-template-columns: 35% 65%; padding: 0; }
-  .cell { gap: 6px; padding: 15px 4px; }
+  .cell { gap: 6px; padding: 13px 4px; }
   .cell-value { font-size: clamp(17px, 5.65cqw, 24px); }
-  .radio-quote-cell { grid-column: 1/-1; border-top: 1px solid var(--line-dark); min-height: 92px; gap: 5px; }
+  .radio-quote-cell { grid-column: 1/-1; border-top: 1px solid var(--line-dark); min-height: 80px; gap: 5px; }
   .cell.radio-quote-cell { border-left: 0; }
   .radio-quote { font-size: clamp(14px, 4.5cqw, 19px); }
-  .poster-desc { max-width: 45ch; }
+  .poster-desc { max-width: min(42ch, 90%); font-size: 14px; line-height: 1.6; }
   .poster-actions { gap: 9px; width: 100%; justify-content: center; }
-  .poster-actions > * { min-height: 46px; font-size: clamp(10px, 3cqw, 12px); letter-spacing: .075em; padding: 0 5cqw; gap: 6px; }
+  .poster-actions > * { min-height: 46px; font-size: clamp(10px, 3cqw, 12px); letter-spacing: .075em; padding: 0 4cqw; gap: 6px; }
 }
 @container (max-width: 330px) {
-  .poster-eyebrow { letter-spacing: .12em; }
+  .poster-eyebrow { letter-spacing: .1em; }
+  .car-caption { font-size: 10px; letter-spacing: .05em; }
   .poster-actions > * { padding: 0 3.2cqw; }
+}
+@media (max-height: 840px) {
+  .hero { padding-block: calc(var(--nav-h) + 8px) 16px; }
+  .car-caption { margin-bottom: 2px; }
+  .nameplate { padding-bottom: 19px; }
+  .poster-title { margin-block: clamp(14px, 6svh - 28px, 22px); }
+  .poster-desc { margin-block: 14px; }
+}
+@media (max-height: 700px) {
+  .hero { padding-block: calc(var(--nav-h) + 4px) 10px; }
+  .nameplate { padding-bottom: 14px; }
+  .poster-desc { margin-block: 11px; }
+  .cell { padding-block: 10px; }
 }

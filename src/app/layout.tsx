@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
         <noscript>
           <style>{`
-            .hero .hero-play, .project-heading p, .classification-list, .skill-hint, button.chip,
+            .hero .hero-play, .car-caption button, .project-heading p, .classification-list, .skill-hint, button.chip,
             .ticker, .nav-logo, .nav-toggle, .footer-replay, .mb-briefing button,
             .mb-briefing .mb-control-summary, .mb-briefing .mb-small, .classification-open,
             .radio-quote-cell, .nav-cta-mobile { display: none !important; }

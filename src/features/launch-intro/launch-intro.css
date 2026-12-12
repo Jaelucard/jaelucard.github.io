@@ -16,6 +16,7 @@ html[data-capture='hero'] {
 }
 
 html[data-capture='hero'] .portfolio-content > :not(.hero),
+html[data-capture='hero'] .car-caption button,
 html[data-capture='hero'] .poster-actions {
   display: none;
 }

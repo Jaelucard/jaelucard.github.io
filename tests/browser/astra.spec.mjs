@@ -173,5 +173,8 @@ test('without JavaScript the core portfolio content and source links remain read
   await expect(page.locator('#skills').getByText('React', { exact: true })).toBeVisible();
   await expect(page.locator('.contact-mail').first()).toBeVisible();
   await expect(page.locator('.hero-play')).toBeHidden();
+  await expect(page.locator('.illustration img')).toHaveAttribute('src', '/assets/cars/f2004-900.webp');
+  await expect(page.locator('.car-caption')).toHaveText('2004 FERRARI F2004', { useInnerText: true });
+  await expect(page.locator('.car-caption button:visible')).toHaveCount(0);
   await page.close();
 });
