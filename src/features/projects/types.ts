@@ -1,18 +1,24 @@
+export type ProjectGroup = 'ai' | 'systems';
+
 export type ProjectMedia =
-  | { kind: 'image'; src: string; width: number; height: number; alt: string }
-  | { kind: 'cover'; subtitle: string };
+  | { kind: 'image'; src: string; alt: string }
+  | { kind: 'tokens' | 'regression' | 'conversation' | 'ticket' };
 
 export interface Project {
   id: string;
   round: string;
-  title: string;
+  name: string;
+  group: ProjectGroup;
   category: string;
-  media: ProjectMedia;
-  description: string;
-  role: string;
-  stack: string;
-  year: string;
-  link: string;
-  linkLabel: string;
+  course?: string;
   fastest?: boolean;
+  result: string;
+  role: string;
+  date?: string;
+  stack?: string;
+  title: string;
+  description: string;
+  links: [label: string, url: string][];
+  media: ProjectMedia;
+  note: string;
 }

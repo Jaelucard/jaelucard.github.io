@@ -16,15 +16,11 @@ html[data-capture='hero'] {
 }
 
 html[data-capture='hero'] .portfolio-content > :not(.hero),
-html[data-capture='hero'] .hero-scroll {
+html[data-capture='hero'] .hero .actions {
   display: none;
 }
 
-html[data-capture='hero'] .poster.reveal {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
+html[data-capture='hero'] .hero { min-height: 100svh; display: grid; align-items: center; }
 
 .launch-intro {
   position: fixed;
@@ -99,7 +95,7 @@ html[data-capture='hero'] .poster.reveal {
   animation: none;
 }
 
-.portfolio-content:is([data-launch-phase='loading'], [data-launch-phase='playing']) :is(.nav, .hero-scroll) {
+.portfolio-content:is([data-launch-phase='loading'], [data-launch-phase='playing']) .nav {
   visibility: hidden;
 }
 
@@ -111,10 +107,6 @@ html[data-capture='hero'] .poster.reveal {
   animation: launch-neutral-resolve var(--intro-fade-duration) ease-out both;
 }
 
-.portfolio-content:is([data-launch-phase='handoff'], [data-launch-phase='settle']) .hero-scroll {
-  visibility: hidden;
-}
-
 .portfolio-content:is([data-launch-phase='handoff'], [data-launch-phase='settle']) .nav {
   animation: launch-nav-in 280ms 100ms ease-out both;
 }
@@ -122,27 +114,6 @@ html[data-capture='hero'] .poster.reveal {
 .portfolio-content[data-launch-phase='skip'] .nav {
   animation: launch-nav-in 220ms ease-out both;
 }
-
-.footer-replay button {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 4px;
-  padding-inline: 4px;
-  font: inherit;
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-
-.footer-replay button:hover { color: var(--rosso-ink); }
-
-.footer-links:has(.footer-replay) { flex-wrap: wrap; }
 
 @keyframes launch-intro-fade { to { opacity: 0; } }
 @keyframes launch-neutral-dim {
@@ -163,5 +134,5 @@ html[data-capture='hero'] .poster.reveal {
 
 @media (prefers-reduced-motion: reduce) {
   html:is([data-intro='pending'], [data-intro='active']) { overflow-y: auto; }
-  html[data-intro='pending']::before, .launch-intro, .footer-replay { display: none; }
+  html[data-intro='pending']::before, .launch-intro { display: none; }
 }

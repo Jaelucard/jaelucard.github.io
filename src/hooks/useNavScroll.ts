@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 
-const SECTION_IDS = ['projects', 'skills', 'experience', 'marina-bay', 'contact'] as const;
+const SECTION_IDS = ['projects', 'experience', 'about', 'marina-bay', 'contact'] as const;
 
 export type NavSectionId = (typeof SECTION_IDS)[number];
 
-/** Track navigation background state and the section currently in view. */
+/** Track the section currently in view. */
 export function useNavScroll() {
-  const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<NavSectionId | null>(null);
 
   useEffect(() => {
@@ -14,7 +13,6 @@ export function useNavScroll() {
 
     function measure() {
       rafId = 0;
-      setScrolled(window.scrollY > 24);
 
       const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
       if (nearBottom) {
@@ -46,5 +44,5 @@ export function useNavScroll() {
     };
   }, []);
 
-  return { scrolled, activeSection };
+  return { activeSection };
 }

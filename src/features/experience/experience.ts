@@ -1,5 +1,4 @@
 export interface Experience {
-  position: string;
   title: string;
   organization: string;
   note: string;
@@ -8,19 +7,15 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    position: 'P1', title: 'B.Eng Computer Science and Design',
-    organization: 'SUTD, Singapore · exchange at Zhejiang University 2026–27',
-    note: 'Machine learning, software construction, operating systems, network security, computation structures.',
-    time: '2023 — 2027',
+    title: 'Computer Vision Intern',
+    organization: 'MolarData',
+    time: 'Oct to Dec 2025',
+    note: 'In Hangzhou, I checked AI-generated labels, corrected annotations and added training images. I also helped build a photo editor that lets photographers adjust the focal length after a shot and use AI to extend the scene beyond the frame.',
   },
   {
-    position: 'P2', title: 'Computer Vision Intern', organization: 'MolarData, Hangzhou',
-    note: 'Trained and evaluated computer vision models for a RAG-based recognition and decision pipeline.',
-    time: '2025',
-  },
-  {
-    position: 'P3', title: 'Database Management Assistant', organization: 'MINDEF, Singapore',
-    note: 'Maintained the SAF Service Injury database and built an Excel VBA workflow that replaced manual record handling.',
-    time: '2022 — 2024',
+    title: 'Database Management Assistant',
+    organization: 'MINDEF',
+    time: 'Mar 2022 to Feb 2024',
+    note: 'I maintained service injury claims records for the Singapore Armed Forces, answered enquiries and checked cases before payment. I combined repeated review and payment steps into a single Excel VBA macro to reduce manual entry.',
   },
 ];

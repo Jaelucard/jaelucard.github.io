@@ -14,7 +14,7 @@ test('the homepage plays on direct visits and reloads even with the old seen fla
   await expect(intro(page)).toHaveAttribute('data-phase', 'handoff', { timeout: 8_000 });
   await expect(intro(page)).toHaveAttribute('data-transition', 'neutral');
   await expect(intro(page)).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'JARROD' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Jarrod Low$/i, level: 1 })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Primary' })).toBeVisible();
   await expect(page.locator('html')).not.toHaveAttribute('data-intro', /.+/);
   await page.reload();
@@ -40,9 +40,9 @@ test('forced replay, Escape, and the footer replay preserve keyboard access', as
 test('capture framing, anchor links and reduced motion bypass playback', async ({ page }) => {
   await page.goto('/?capture=hero&intro=1');
   await expect(page.locator('html')).toHaveAttribute('data-capture', 'hero');
-  await expect(page.getByRole('heading', { name: 'JARROD' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Jarrod Low$/i, level: 1 })).toBeVisible();
   await expect(page.locator('#nav')).toBeHidden();
-  await expect(page.locator('.hero-scroll')).toBeHidden();
+  await expect(page.locator('#top .actions')).toBeHidden();
   await expect(intro(page)).toHaveCount(0);
 
   await page.goto('/#projects');

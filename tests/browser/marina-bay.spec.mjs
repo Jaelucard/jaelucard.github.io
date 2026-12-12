@@ -156,17 +156,21 @@ for (const width of [390, 320]) {
         expect(bounds.x, 'Navigation control remains on screen').toBeGreaterThanOrEqual(0);
         expect(bounds.x + bounds.width, 'Navigation control remains on screen').toBeLessThanOrEqual(width + 1);
       }
-      const menuToggle = page.locator('#nav .nav-toggle');
-      if (await menuToggle.isVisible()) {
-        await menuToggle.click();
-        for (const link of await page.locator('#nav-menu a:visible').all()) {
-          const bounds = await link.boundingBox();
-          expect(bounds, 'Mobile drawer link has bounds').not.toBeNull();
-          expect(bounds.x, 'Mobile drawer link remains on screen').toBeGreaterThanOrEqual(0);
-          expect(bounds.x + bounds.width, 'Mobile drawer link remains on screen').toBeLessThanOrEqual(width + 1);
-        }
-        await menuToggle.click();
+      const navigation = page.getByRole('navigation', { name: 'Primary' });
+      const menuToggle = navigation.locator('button[aria-expanded]');
+      await expect(menuToggle).toHaveAttribute('aria-expanded', 'false');
+      await menuToggle.click();
+      await expect(menuToggle).toHaveAttribute('aria-expanded', 'true');
+      for (const section of ['projects', 'experience', 'about', 'marina-bay']) {
+        const link = navigation.locator(`a[href="#${section}"]`);
+        await expect(link).toBeVisible();
+        const bounds = await link.boundingBox();
+        expect(bounds, 'Mobile drawer link has bounds').not.toBeNull();
+        expect(bounds.x, 'Mobile drawer link remains on screen').toBeGreaterThanOrEqual(0);
+        expect(bounds.x + bounds.width, 'Mobile drawer link remains on screen').toBeLessThanOrEqual(width + 1);
       }
+      await menuToggle.click();
+      await expect(menuToggle).toHaveAttribute('aria-expanded', 'false');
       // Decorative portfolio headings intentionally overhang their containers.
       // Verify actual viewport width and scrolling, not their clipped overflow area.
       expect(await page.evaluate(() => document.documentElement.clientWidth)).toBe(width);

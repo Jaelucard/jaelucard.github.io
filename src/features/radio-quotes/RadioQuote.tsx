@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react';
 import { radioQuotes } from './quotes';
 import { dailyIndex, nextSingaporeMidnight } from './schedule';
 
-export function RadioQuote({ fixedIndex }: { fixedIndex?: number }) {
+export function RadioQuote() {
   // The static HTML and first browser render match, even across midnight.
   const [index, setIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    if (fixedIndex !== undefined) return;
 
     let timer: ReturnType<typeof setTimeout>;
 
@@ -30,27 +29,16 @@ export function RadioQuote({ fixedIndex }: { fixedIndex?: number }) {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('pageshow', refresh);
     };
-  }, [fixedIndex]);
+  }, []);
 
-  const activeIndex = fixedIndex ?? index;
-  const quote = activeIndex === null ? null : radioQuotes[activeIndex];
-
+  const quote = radioQuotes[index ?? 0];
   return (
-    <div className="cell radio-quote-cell" aria-live="polite">
-      <span className="cell-label">Team Radio</span>
-      {quote ? (
-        <>
-          <span
-            className={`cell-value radio-quote${'preserveCase' in quote && quote.preserveCase ? ' radio-quote-case-sensitive' : ''}`}
-            aria-label={`F1 radio quote: ${quote.text}, ${quote.speaker}`}
-          >
-            “{quote.text}”
-          </span>
-          <span className="radio-speaker mono">— {quote.speaker}</span>
-        </>
-      ) : (
-        <span className="cell-value radio-quote radio-quote-placeholder" aria-hidden="true">&nbsp;</span>
-      )}
+    <div className="radio">
+      <div className="quote">
+        <span className="tag">Team radio</span>
+        <span aria-live="polite"><strong>“{quote.text}”</strong> {quote.speaker}</span>
+        <button type="button" onClick={() => setIndex((i) => ((i ?? 0) + 1) % radioQuotes.length)}>Next quote</button>
+      </div>
     </div>
   );
 }
