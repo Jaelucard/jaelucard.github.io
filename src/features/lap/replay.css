@@ -102,7 +102,7 @@
 .lap-clock small { font-size: 12px; color: var(--muted); }
 .transport .lap-rate { font-size: 14px; }
 .lap-note { color: var(--muted); font-size: 14px; line-height: 1.5; border-top: 1px solid var(--rail); padding-top: 14px; min-height: 57px; }
-.lap-options { display: flex; gap: 7px; }
+.lap-options { display: flex; flex-wrap: wrap; gap: 7px; }
 .lap-options button {
   padding: 0 16px;
   border: 1px solid #7c7574;
@@ -129,6 +129,19 @@
 .timing-readout p { margin-top: 14px; }
 .timing-readout p:last-child { color: var(--signal); margin-top: 4px; font-weight: 700; }
 
+.clarify-view { display: grid; gap: 12px; margin-top: 22px; line-height: 1.45; }
+.clarify-view p:first-child { font-size: clamp(17px, 4.5cqw, 23px); font-weight: 680; }
+.clarify-view p[role="status"] { color: var(--muted); font-size: 14px; }
+.clarify-view .lap-options { flex-wrap: wrap; }
+.comparison-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding-block: 13px;
+  font-size: 14px;
+}
+.comparison-verdict strong { color: var(--signal); font-size: 14px; }
 .sample-call {
   min-height: 5.8em;
   display: flex;
@@ -186,7 +199,8 @@
 .light-view { display: flex; align-items: center; justify-content: space-around; }
 .light-view svg { width: 54%; max-height: 280px; }
 .light-view p { color: var(--muted); }
-.light-view .lap-options { margin-block: 12px 29px; }
+.light-view { margin-top: 10px; }
+.light-view p { margin-top: 10px; }
 
 @container (max-width: 418px) {
   .lap-top { font-size: 10px; letter-spacing: .025em; }
@@ -203,7 +217,7 @@
   .checks-view th, .checks-view td, .check-report button, .check-report span { font-size: 11px; letter-spacing: 0; }
   .checks-view thead th { font-size: 10px; }
   .language-counts dt { font-size: clamp(10px, 3cqw, 11px); }
-  .light-view .lap-options { flex-direction: column; margin-block: 10px; }
+  .light-view strong { font-size: 14px; }
   .event-log > div { font-size: 12px; padding-inline: 3px; }
 }
 @container (max-width: 290px) {

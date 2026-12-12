@@ -8,19 +8,19 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    position: 'P1', title: 'B.Eng Computer Science and Design',
-    organization: 'SUTD, Singapore · exchange at Zhejiang University 2026–27',
-    note: 'Machine learning, software construction, operating systems, network security, computation structures.',
-    time: '2023 — 2027',
+    position: 'P1', title: 'B.Eng. in Computer Science and Design',
+    organization: 'SUTD, Singapore · Expected graduation May 2028',
+    note: 'I’m at Zhejiang University in Hangzhou from September 2026 to August 2027 through SUTD’s Global Innovation Internships programme. I also spent a semester there on a TIIDE scholarship in 2025.',
+    time: '2024–2028',
   },
   {
     position: 'P2', title: 'Computer Vision Intern', organization: 'MolarData, Hangzhou',
-    note: 'Trained and evaluated computer vision models for a RAG-based recognition and decision pipeline.',
-    time: '2025',
+    note: 'I reviewed model-generated image labels, corrected annotations and added training examples. I also helped build a photo editor that lets photographers adjust focal length after taking a shot and extend the scene beyond the frame.',
+    time: 'Oct–Dec 2025',
   },
   {
     position: 'P3', title: 'Database Management Assistant', organization: 'MINDEF, Singapore',
-    note: 'Maintained the SAF Service Injury database and built an Excel VBA workflow that replaced manual record handling.',
-    time: '2022 — 2024',
+    note: 'I maintained service injury claims records for the Singapore Armed Forces. I combined recurring review and payment steps into an Excel VBA macro to reduce manual entry.',
+    time: 'Mar 2022–Feb 2024',
   },
 ];

@@ -52,6 +52,18 @@ export function DetailPanel({ project, trigger, onDismiss, onSelect, recording, 
     };
   }, [trigger]);
 
+  const replay = <div className="detail-demo">
+    <ReplayBoundary>
+      <Suspense fallback={<p className="lap-fallback" role="status">Opening replay…</p>}>
+        <LapReplay project={project} recording={recording} startPlaying={startPlaying} />
+      </Suspense>
+    </ReplayBoundary>
+    <div className="detail-caption">
+      <span>Switch rounds to explore the same moment in another example.</span>
+      <a href="#marina-bay" onClick={onDismiss}>Drive your own ↘</a>
+    </div>
+  </div>;
+
   return (
     <dialog
       ref={dialogRef}
@@ -93,37 +105,36 @@ export function DetailPanel({ project, trigger, onDismiss, onSelect, recording, 
             <span>Close</span> <b aria-hidden="true">×</b>
           </button>
         </div>
-        <div className="detail-body">
+        <div className="detail-body" data-replay-first={startPlaying}>
           <div className="detail-intro">
             <span className="mono">Project / Round {project.round}{project.fastest && ' · Fastest lap'}</span>
             <h2 id="detail-title" className="detail-title display" aria-live="polite">{project.title}</h2>
-            <p className="detail-description">{project.description}</p>
           </div>
+          {startPlaying && replay}
           <div className="detail-record">
+            <p className="detail-description">{project.description}</p>
             {project.media.kind === 'image'
               ? <img className="detail-media" src={project.media.src} width={project.media.width}
                   height={project.media.height} alt={project.media.alt} />
-              : <p className="detail-subtitle mono">{project.media.subtitle}</p>}
+              : <div className="detail-result">
+                  <strong>{project.media.value}</strong>
+                  <p>{project.media.context}</p>
+                </div>}
             <dl className="detail-facts">
               <div><dt>Role</dt><dd>{project.role}</dd></div>
-              <div><dt>Stack</dt><dd>{project.stack}</dd></div>
+              <div><dt>Stack</dt><dd>{project.stack.join(' · ')}</dd></div>
               <div><dt>Year</dt><dd>{project.year}</dd></div>
             </dl>
-            <a className="detail-link" href={project.link} target="_blank" rel="noopener noreferrer">
-              {project.linkLabel}
-            </a>
-          </div>
-          <div className="detail-demo">
-            <ReplayBoundary>
-              <Suspense fallback={<p className="lap-fallback" role="status">Opening replay…</p>}>
-                <LapReplay project={project} recording={recording} startPlaying={startPlaying} />
-              </Suspense>
-            </ReplayBoundary>
-            <div className="detail-caption">
-              <span>Switch rounds to see the same moment through a different project.</span>
-              <a href="#marina-bay" onClick={onDismiss}>Drive your own ↘</a>
+            <div className="detail-links">
+              <a className="detail-link" href={project.link} target="_blank" rel="noopener noreferrer">
+                View source ↗
+              </a>
+              {project.evidence && <a href={project.evidence.href} target="_blank" rel="noopener noreferrer">
+                {project.evidence.label} ↗
+              </a>}
             </div>
           </div>
+          {!startPlaying && replay}
         </div>
       </div>
     </dialog>

@@ -27,7 +27,7 @@ export function ProjectRow({
           <span className="classification-name">{project.title}</span>
           {project.fastest && <span className="classification-badge mono">Fastest Lap</span>}
         </span>
-        <span className="classification-org">{project.stack}</span>
+        <span className="classification-org">{project.summary}</span>
       </span>
       <span className="project-instrument mono"><InstrumentMark name={project.instrument} />{project.instrument}</span>
       <span className="classification-meta mono">{project.category}<span className="mobile-view"> · {project.instrument}</span></span>

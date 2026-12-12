@@ -1,10 +1,10 @@
 import { Fragment, useState } from 'react';
+import { rascasseInstagram } from '../contact/rascasse';
 import { projects } from '../projects/projects';
 import type { Project } from '../projects/types';
 import { skillGroups } from './skills';
 
-const matches = (skill: string) => projects.filter(project =>
-  project.stack.split(' · ').includes(skill) || (skill === 'spaCy' && project.description.includes('spaCy')));
+const matches = (skill: string) => projects.filter(project => project.stack.includes(skill));
 
 export function SkillsSection({ onOpen }: { onOpen: (project: Project, trigger: HTMLButtonElement) => void }) {
   const [selected, setSelected] = useState<string | null>(null);
@@ -26,26 +26,25 @@ export function SkillsSection({ onOpen }: { onOpen: (project: Project, trigger: 
         <div className="quali-cols">
           <div className="reveal">
             <h3 className="eyebrow">Profile</h3>
-            <p>I am a third-year Computer Science and Design student at SUTD, currently based in Hangzhou
-            for a year of exchange and startup work. I started out in cybersecurity and open-source
-            intelligence, then followed the problems that held my attention longer: how machines see,
-            how language models fail, and how to catch those failures before a user ever does.</p>
-            <p>I have
-            trained computer vision models at a Chinese AI startup, placed first on the private
-            leaderboard of a Kaggle AI-generated text detection competition with a team of five, and I
-            am building an evaluation tool that stress-tests LLMs the way a scrutineer checks a car
-            before it leaves the garage. I want to be the AI engineer who ships the system and then
-            proves it holds up.</p>
-            <p>Away from the keyboard I freestyle in hip hop battles, play basketball recreationally, and
-            give most of what is left to motorsport. I race in sim, study race craft, and carry one
-            long-term ambition outside of tech: to fund my own seat in a GT3 championship in Europe.
-            The same instinct runs through all of it.</p>
+            <p>I’m Jarrod Low, a third-year SUTD student on exchange at Zhejiang University in Hangzhou.</p>
+            <p>I build AI agents and test how they handle real requests. My task assistant, Xiaoming,
+              asks for clarification when a request could refer to two tasks. I also built PatchProof
+              to catch mistakes that a higher overall score can hide.</p>
+            <p>At MolarData, I checked the labels used to train computer vision models.
+              My team of five also placed first on the private leaderboard of a Kaggle
+              competition to detect AI-generated text.</p>
+            <p>I freestyle in hip-hop battles and race in the simulator. My goal is to fund my own
+              seat in a European GT3 championship.</p>
+            <a className="creative-link" href={rascasseInstagram} target="_blank" rel="noopener noreferrer">
+              <span className="mono">My creative outlet · Instagram</span>
+              <strong>Rascasse Productions <span aria-hidden="true">↗</span></strong>
+            </a>
             <p className="profile-quote">Find the limit, work out why it is there, then <em>move it.</em></p>
           </div>
 
           <div className="reveal">
             <h3 className="eyebrow">Skills</h3>
-            <p className="skill-hint">Select a skill marked <span>↗</span> to find it in the projects.</p>
+            <p className="skill-hint">Follow <span>↗</span> to see where I used each skill.</p>
             {skillGroups.map((group) => (
               <div className="skill-group" key={group.title}>
                 <h4>{group.title}</h4>

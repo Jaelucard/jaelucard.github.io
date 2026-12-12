@@ -347,6 +347,18 @@ img{ max-width: 100%; display: block; }
   line-height: 1.8;
 }
 .quali-cols p + p{ margin-top: 12px; }
+.creative-link {
+  display: grid;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 16px 0;
+  border-block: 1px solid var(--line-light);
+  color: var(--paper);
+}
+.creative-link .mono { color: var(--rosso-light); font-weight: 600; letter-spacing: .1em; }
+.creative-link strong { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: clamp(18px, 2vw, 24px); font-stretch: 114%; }
+.creative-link strong span { color: var(--rosso-light); }
+.creative-link:is(:hover,:focus-visible) strong { color: var(--rosso-light); }
 .quali-cols p.profile-quote {
   margin-top: 28px;
   font-size: clamp(26px, 2.3vw, 34px);
@@ -457,6 +469,7 @@ button.chip:hover span, button.chip[aria-expanded="true"] span { color: var(--ro
   transform: translateY(-2px);
   box-shadow: 0 14px 30px -14px rgba(0,0,0,.45);
 }
+.availability { max-width: 52ch; margin: 20px auto 0; line-height: 1.55; text-wrap: balance; }
 .contact-mail{
   display: block;
   margin-top: 16px;
@@ -491,7 +504,8 @@ a.contact-mail:hover{ text-decoration-color: var(--white); }
   justify-content: space-between;
 }
 .footer .mono{ color: var(--ink-muted); }
-.footer-links{ display: flex; gap: 18px; list-style: none; }
+.footer-links{ display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; }
+.footer-links a span { margin-left: 4px; }
 .footer-links a{
   display: inline-flex;
   align-items: center;
@@ -628,4 +642,3 @@ a.contact-mail:hover{ text-decoration-color: var(--white); }
   font-weight: 700;
   font-display: swap;
 }
-

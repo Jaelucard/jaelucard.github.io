@@ -4,9 +4,9 @@ export interface SkillGroup {
 }
 
 export const skillGroups: SkillGroup[] = [
+  { title: 'AI & machine learning', skills: ['LLM evaluation', 'Tool calling', 'DeepSeek', 'Nemotron', 'PyTorch', 'scikit-learn', 'LightGBM'] },
+  { title: 'Languages', skills: ['Python', 'TypeScript', 'SQL', 'C', 'Java', 'Lucid HDL'] },
+  { title: 'Applications & data', skills: ['FastAPI', 'React', 'Express', 'WebSockets', 'SQLite', 'MongoDB'] },
+  { title: 'Systems & tools', skills: ['Linux', 'Docker', 'Git', 'ncurses', 'OpenSSL', 'Excel VBA'] },
   { title: 'Spoken', skills: ['English', 'Chinese', 'Korean'] },
-  { title: 'Languages', skills: ['Python', 'C', 'TypeScript', 'Java', 'SQL', 'Lucid HDL'] },
-  { title: 'ML', skills: ['PyTorch', 'scikit-learn', 'LightGBM', 'spaCy', 'Ollama'] },
-  { title: 'Build', skills: ['FastAPI', 'React', 'Docker', 'Git', 'Linux'] },
-  { title: 'Interests', skills: ['Motorsports', 'Dance', 'Video Games', 'Travelling', 'Basketball'] },
 ];

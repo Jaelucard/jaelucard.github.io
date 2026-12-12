@@ -16,16 +16,14 @@
       {
         "state": "project1",
         "version": "4.14.1",
-        "count": 23,
-        "review": [
-          "color-contrast"
-        ],
+        "count": 24,
+        "review": [],
         "violations": []
       },
       {
         "state": "project2",
         "version": "4.14.1",
-        "count": 22,
+        "count": 23,
         "review": [],
         "violations": []
       },
@@ -47,7 +45,9 @@
         "state": "project5",
         "version": "4.14.1",
         "count": 23,
-        "review": [],
+        "review": [
+          "color-contrast"
+        ],
         "violations": []
       },
       {
@@ -175,9 +175,8 @@
       {
         "state": "project1",
         "version": "4.14.1",
-        "count": 24,
+        "count": 25,
         "review": [
-          "color-contrast",
           "label-content-name-mismatch"
         ],
         "violations": []
@@ -185,7 +184,7 @@
       {
         "state": "project2",
         "version": "4.14.1",
-        "count": 23,
+        "count": 24,
         "review": [
           "label-content-name-mismatch"
         ],

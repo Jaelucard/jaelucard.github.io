@@ -105,7 +105,7 @@ src/
 
 ## Common updates
 
-Each project carries an `instrument` key from [the project type](src/features/projects/types.ts). Keep it in sync with [the views](src/features/lap/Instruments.tsx) and [the row graphics](src/features/projects/InstrumentMark.tsx). Check the mobile round selector and project count copy when adding projects. Linked skills use the project stack and the documented spaCy reference.
+Each project carries an `instrument` key from [the project type](src/features/projects/types.ts). Keep it in sync with [the views](src/features/lap/Instruments.tsx) and [the row graphics](src/features/projects/InstrumentMark.tsx). Check the mobile round selector and project count copy when adding projects. Skills link to exact entries in each project’s stack. The hero and game open the timing project directly, independent of its round number. The profile and footer share the [Rascasse Productions destination](src/features/contact/rascasse.ts).
 
 - **Add or edit a project:** update `src/features/projects/projects.ts`. `types.ts` lists the required fields. For an image, place a WebP file in `public/assets/projects/` and use an `/assets/projects/...` path, image dimensions and alt text in its `media` entry. A text cover uses `kind: 'cover'` and a subtitle.
 - **Update skills or experience:** edit `src/features/skills/skills.ts` or `src/features/experience/experience.ts`.

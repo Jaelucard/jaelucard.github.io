@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clock, features, inspectCall, nextTurnIndex, radio, speedKmh } from '../src/features/lap/signals.ts';
+import { clock, compareExtraction, features, inspectCall, nextTurnIndex, radio, speedKmh } from '../src/features/lap/signals.ts';
 
 const approach = { speed: 50, throttle: true, brake: false, progress: .05 };
 const exit = { speed: 20, throttle: false, brake: true, progress: .07 };
@@ -25,6 +25,16 @@ test('radio checks compare output with measured values, including coincidental m
   assert.equal(inspectCall(frames, 0, 'Stale call').passed, true);
   assert.equal(inspectCall(frames, 10, 'Stale call').passed, false);
   assert.equal(inspectCall([{ ...exit, speed: 0 }], 0, 'Wrong unit').passed, true);
+});
+
+test('a higher score still fails when it loses a correct field', () => {
+  const result = compareExtraction(exit, false);
+  assert.ok(result.after > result.before);
+  assert.equal(result.accepted, false);
+  assert.deepEqual(result.rows.filter(row => row.lost).map(row => row.field), ['Pedal']);
+  const fixed = compareExtraction(exit, true);
+  assert.equal(fixed.accepted, true);
+  assert.equal(fixed.rows[2].after, 'Brake');
 });
 
 test('local style measures handle blank and edited calls', () => {

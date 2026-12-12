@@ -4,7 +4,7 @@
 
 **Pick a Ferrari.** The F2004 opens a fresh session. Refresh once for the SF-26 Monza, again for the SF-24. The 375 F1, Dino 246 F1, F2007 and 312 T2 follow. Use the arrows above the car to go in either direction without reloading or losing a run. The selected car appears on the race print.
 
-**Start with a mistake.** Open **Lap replay**, pause, choose **03 Checks**, then select **Stale call** and **Next failure**. Look at **04 Events** to see the controls at that moment. Switch to **01 Timing** to find it on the circuit. Move to **05 Light**, choose **Long** and drag the speed graph to the end. Every view follows the same drive.
+**Start with a mistake.** Open **Lap replay**, pause, choose **03 Checks**, then select **Stale call** and **Next failure**. Look at **04 Events** to see the controls at that moment. Switch to **05 Timing** to find it on the circuit. Choose **Long** and drag the speed graph to the end. Every view follows the same drive.
 
 You can bring your own evidence. Choose **Drive your own**, start the game, accelerate and steer, then pause with **P** or the on-screen button. **Replay your run** works even after a short drive. **Race print** draws a [souvenir](images/marina-bay.png) from that recording. Save it before reloading. Return to the top and the air around the car has changed.
 
@@ -40,7 +40,7 @@ That is my contribution to Jarrod’s portrait. A single observation can be draw
 
 The first study placed an original number 23 car across the name. Jarrod asked for the framed profile back and specified seven Ferraris. I tried both placements. Resting the tyres on the upper rule keeps the name unobstructed and leaves the actions next to the introduction. The car and its airflow can cross the frame while the text stays still. On a phone the radio gets a full row. [Artwork and sources](artwork.md) cover the series.
 
-The classification keeps its restrained purple distinction. Buttons marked ↗ in the profile connect a skill to an explicit project stack or description. The finish pattern behind contact is the last visual beat.
+The classification keeps its restrained purple distinction. Buttons marked ↗ in the profile connect a skill to a project stack. [Rascasse Productions](https://www.instagram.com/rascasseproductions/) sits beside Jarrod’s personal interests and in the footer. The finish pattern behind contact is the last visual beat.
 
 ## Engineering
 
@@ -53,17 +53,17 @@ The site still builds as a Next.js 16.4.6 static export with React and TypeScrip
 
 | Round | Source idea | Interaction and limits |
 | --- | --- | --- |
-| 01 · F1 Dashboard | Timing and spatial context | Read speed, track position, next corner and pedal on the existing course. The short red trail is the recorded path. |
-| 02 · GenAI Text Detection | Stylometry | Compare terse and full radio calls or write one locally. Counts describe word length, digits and punctuation. They cannot establish authorship. |
-| 03 · LLM Eval Lab | Reproducible regression checks | Corrupt a scripted call with the wrong speed unit or a one-second lag. Compare parsed fields against the selected sample and jump to an actual failure. A stale sample can still pass if the facts agree. |
-| 04 · TetriSH | Replaying an event stream | Step through signed steering, pedals and speed in 100 ms samples. This is a sampled log, so very brief input changes can fall between samples. |
-| 05 · Aura Wall | Motion across nine panels | A masked SVG converts position into light and speed into glow radius. Long exposure retains the path. No camera is used. |
+| 01 · [PatchProof](https://github.com/Jaelucard/PatchProof/blob/main/docs/LIVE-RESULTS.md) | Check for lost fields | Compare two scripted readings of a radio call. A higher score can hide a newly missing pedal field. The actual project result shown alongside comes from the recorded synthetic-ticket experiment. |
+| 02 · [Xiaoming](https://github.com/Jaelucard/todo-agent/blob/main/SUBMIT.md) | Ask before acting | Choose one of two matching notes and undo the choice. The text modes compare short, full and custom calls. The recorded 117-case result belongs to the original app. |
+| 03 · [LLM Eval Lab](https://github.com/Jaelucard/llm-eval-lab/blob/main/docs/regression-testing.md) | Regression checks | Introduce a unit error or a one-second delay and step through the failures. A stale call can still pass when all fields match. |
+| 04 · [tetriSH](https://github.com/Jaelucard/tetrish) | Replay an event stream | Step through steering, pedals and speed at 100 ms intervals. Very brief inputs can fall between samples. |
+| 05 · [F1 Dashboard](https://github.com/Jaelucard/F1-Dashboard) | Live timing and replay | Read speed, position and the next turn, or show a short or long light trail. The hero and arcade shortcuts open this view directly. |
 
 **Keep one car for one visit.** The [selector](../../src/features/garage/cars.ts) advances in the requested order, once per document load. It remembers the ID in session storage, falling back to the history entry if storage is unavailable. An in-memory selection keeps the intro, [profile](../../src/components/Hero.tsx) and [print](../../src/features/lap/print.ts) in sync. The manual controls wrap, announce the new model and update the next starting point. A reserved 3∶1 space keeps the nameplate in place. Without scripting the static page shows an F2004 and hides the selector.
 
 **Make it leave a trace.** The [poster](../../src/components/Hero.tsx) uses peak speed and two steering samples to reshape its 14 curves. The [print](../../src/features/lap/print.ts) draws 25 profiles from the selected recording on a local canvas. Time sets horizontal position. Speed sets height and steering separates the strokes. The map and peak speed refer to that same run. The browser revokes the temporary download URL when the print closes.
 
-**Keep a direct reading path.** The regular project rows open paused. Only a deliberate replay request starts playback. The original CV material, project links, experience disclosures, contact and social links remain available. With JavaScript disabled the static export includes project descriptions, skills, experience notes, navigation and contact. Interactive studies, playback and the game require scripting. Recordings and custom radio text stay in memory. Reloading clears them. The original browser-best time can still use local storage.
+**Keep a direct reading path.** The regular project rows open paused. Only a deliberate replay request starts playback. On phones a replay shortcut puts the playing map before the project description. Opening a project normally puts the description and source links first. The profile, education, experience and contact sections remain available without opening any projects. With JavaScript disabled the static export includes project descriptions, skills, experience notes, navigation and contact. Interactive studies, playback and the game require scripting. Recordings and custom radio text stay in memory. Reloading clears them. The original browser-best time can still use local storage.
 
 ## Before and after
 

@@ -108,7 +108,7 @@ export function Hero({ quoteIndex, preview = false, onReplay, trace }: HeroProps
       <div className={preview ? 'poster' : 'poster reveal'}>
         <Garage trace={trace} preview={preview} />
         <div className="nameplate">
-          <p className="eyebrow poster-eyebrow">AI Engineer <span>·</span> Systems Builder</p>
+          <p className="eyebrow poster-eyebrow">AI Engineer <span>·</span> Backend Developer</p>
           <h1 className="poster-title display">JARROD</h1>
           <div className="cells" role="group" aria-label="Quick stats and F1 radio quote">
             <div className="cell">
@@ -122,8 +122,8 @@ export function Hero({ quoteIndex, preview = false, onReplay, trace }: HeroProps
             <RadioQuote fixedIndex={quoteIndex} />
           </div>
           <p className="poster-desc">
-            Computer Science and Design student at SUTD. I train vision models,
-            stress‑test language models, and build the systems around them.
+            I build AI agents and tools that catch mistakes when models change.
+            I study Computer Science and Design at SUTD.
           </p>
           {!preview && <div className="poster-actions">
             <a className="hero-scroll" href="#projects">View projects <span aria-hidden="true">↓</span></a>

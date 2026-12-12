@@ -14,7 +14,7 @@ import { LaunchIntro } from '../features/launch-intro/LaunchIntro';
 import { useIntroController } from '../features/launch-intro/useIntroController';
 import { MarinaBaySection } from '../features/marina-bay/MarinaBaySection';
 import type { Recordings, SaveRecording } from '../features/lap/telemetry';
-import { projects } from '../features/projects/projects';
+import { timingProject } from '../features/projects/projects';
 import { ProjectsSection } from '../features/projects/ProjectsSection';
 import type { Project } from '../features/projects/types';
 import { SkillsSection } from '../features/skills/SkillsSection';
@@ -42,7 +42,7 @@ export function App({ introMedia = emptyIntroMedia }: { introMedia?: IntroMedia 
   }
 
   function replayLap(trigger: HTMLButtonElement) {
-    openProject(projects[0], trigger, true);
+    openProject(timingProject, trigger, true);
   }
 
   const phase = intro.run?.skipped ? 'skip' : intro.run?.phase;

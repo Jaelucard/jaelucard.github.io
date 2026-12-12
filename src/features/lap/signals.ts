@@ -60,6 +60,24 @@ export function inspectCall(frames: Frame[], index: number, fault: Fault) {
   return { message, checks, passed: checks.every(check => check.got === check.want) };
 }
 
+// A scripted radio extraction example. Both prompts read the same frame.
+// Recovering two missing fields can still hide a newly lost one.
+export function compareExtraction(frame: Frame, keepPedal: boolean) {
+  const target = [landmark(frame), speedKmh(frame) + ' km/h', pedal(frame)];
+  const baseline = ['–', '–', target[2]];
+  const revision = [target[0], target[1], keepPedal ? target[2] : '–'];
+  const rows = ['Next', 'Speed', 'Pedal'].map((field, i) => ({
+    field, expected: target[i], before: baseline[i], after: revision[i],
+    lost: baseline[i] === target[i] && revision[i] !== target[i],
+  }));
+  return {
+    rows,
+    before: rows.filter(row => row.before === row.expected).length,
+    after: rows.filter(row => row.after === row.expected).length,
+    accepted: !rows.some(row => row.lost),
+  };
+}
+
 export function nextTurnIndex(frames: Frame[], index: number, direction: 1 | -1) {
   // Find actual transitions in the recording, even if the car turns back.
   const step = (i: number) => landmark(frames[i]) !== landmark(frames[i - 1]);

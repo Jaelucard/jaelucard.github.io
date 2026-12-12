@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { TRACK, TRACK_VIEW, sampleTrack } from '../marina-bay/track';
 import type { Project } from '../projects/types';
 import type { Frame } from './telemetry';
-import { clock, features, inspectCall, landmark, pad, pedal, radio, speedKmh, type Fault } from './signals';
+import { clock, compareExtraction, features, inspectCall, landmark, pad, pedal, radio, speedKmh, type Fault } from './signals';
 
 type ViewProps = {
   frames: Frame[];
@@ -14,7 +14,15 @@ const track = TRACK.points.map(p => `${p.x},${p.y}`).join(' ');
 const bounds = [TRACK_VIEW.x, TRACK_VIEW.y, TRACK_VIEW.width, TRACK_VIEW.height].join(' ');
 const waypoints = TRACK.turns.map(turn => sampleTrack(TRACK.length * turn.progress));
 
-function Timing({ frames, index }: ViewProps) {
+function Timing(props: ViewProps) {
+  const [mode, setMode] = useState<'Map' | 'Trail' | 'Long'>('Map');
+  return <div>
+    <Options label="Track display" items={['Map', 'Trail', 'Long']} active={mode} select={setMode} />
+    {mode === 'Map' ? <TrackMap {...props} /> : <Light {...props} exposure={mode} />}
+  </div>;
+}
+
+function TrackMap({ frames, index }: ViewProps) {
   const frame = frames[index];
   const trail = frames.slice(Math.max(index - 45, 0), index + 1);
   const marker = waypoints[Number(landmark(frame).slice(1)) - 1] ?? TRACK.points[0];
@@ -45,13 +53,58 @@ function Options<T extends string>({ items, active, select, label }: {
   </div>;
 }
 
+function Compare({ frames, index }: ViewProps) {
+  const [choice, setChoice] = useState<'Drop pedal' | 'Keep pedal'>('Drop pedal');
+  const { rows, before, after, accepted } = compareExtraction(frames[index], choice === 'Keep pedal');
+  return <div className="checks-view">
+    <Options label="Revised extraction" items={['Drop pedal', 'Keep pedal']} active={choice} select={setChoice} />
+    <table>
+      <thead><tr><th>Field</th><th>Target</th><th>Original</th><th>Revised</th></tr></thead>
+      <tbody>{rows.map(row => <tr key={row.field}>
+        <th scope="row">{row.field}</th><td>{row.expected}</td><td>{row.before}</td>
+        <td className={row.lost ? 'check-fail' : ''}>{row.after}</td>
+      </tr>)}</tbody>
+    </table>
+    <p className="comparison-verdict" role="status">
+      <strong className="mono">{before}/{rows.length} → {after}/{rows.length}</strong>
+      {accepted ? 'Pass · All fields kept' : 'Reject · Lost the pedal'}
+    </p>
+  </div>;
+}
+
+function Clarify({ frames, index, seek }: ViewProps) {
+  const [removed, setRemoved] = useState<{ index: number; note: string } | null>(null);
+  const frame = frames[index];
+  const deleted = removed?.index === index ? removed.note : null;
+  const notes = [
+    { name: 'Speed', value: speedKmh(frame) + ' km/h' },
+    { name: 'Pedal', value: pedal(frame) },
+  ];
+  return <div className="clarify-view">
+    <p><span lang="zh">删掉那条笔记。</span> “Delete that note.”</p>
+    <p role="status">{deleted
+      ? deleted + ' note removed. The other note is unchanged.'
+      : 'Two notes at ' + landmark(frame) + ' match. Which one?'}</p>
+    <div className="lap-options">
+      {notes.map(({ name, value }) => <button type="button" key={name}
+        disabled={!!deleted && deleted !== name}
+        onClick={() => {
+          seek(index);
+          setRemoved(deleted ? null : { index, note: name });
+        }}>
+        {deleted === name ? 'Undo deletion' : name + ' · ' + value}
+      </button>)}
+    </div>
+  </div>;
+}
+
 function Language({ frames, index, seek }: ViewProps) {
-  const [style, setStyle] = useState<'Short' | 'Full' | 'Write'>('Short');
+  const [style, setStyle] = useState<'Clarify' | 'Short' | 'Full' | 'Write'>('Clarify');
   const [custom, setCustom] = useState('');
   const text = style === 'Write' ? custom : radio(frames[index], style === 'Short' ? 'brief' : 'full');
   const stats = features(text);
   return <div className="language-view">
-    <Options label="Radio style" items={['Short', 'Full', 'Write']} active={style}
+    <Options label="Radio style" items={['Clarify', 'Short', 'Full', 'Write']} active={style}
       select={item => {
         if (item === 'Write') {
           seek(index);
@@ -59,6 +112,7 @@ function Language({ frames, index, seek }: ViewProps) {
         }
         setStyle(item);
       }} />
+    {style === 'Clarify' ? <Clarify frames={frames} index={index} seek={seek} /> : <>
     {style === 'Write'
       ? <textarea value={custom} aria-label="Write a radio call" maxLength={128} onChange={event => setCustom(event.target.value)} />
       : <p className="sample-call">“{text}”</p>}
@@ -68,6 +122,7 @@ function Language({ frames, index, seek }: ViewProps) {
       <div><dt>Digits</dt><dd>{stats.digits}</dd></div>
       <div><dt>Punctuation</dt><dd>{stats.punctuation}</dd></div>
     </dl>
+    </>}
   </div>;
 }
 
@@ -114,8 +169,7 @@ function Events({ frames, index, seek }: ViewProps) {
 
 // Map position to a nine-panel light wall. The mask quantises the ink into
 // individual LEDs without having to animate a DOM node per diode.
-function Light({ frames, index }: ViewProps) {
-  const [exposure, setExposure] = useState<'Trail' | 'Long'>('Trail');
+function Light({ frames, index, exposure }: ViewProps & { exposure: 'Trail' | 'Long' }) {
   const path = useMemo(() => frames.map(f => `${(10 + f.x / TRACK.width * 280).toFixed(1)},${(10 + f.y / TRACK.height * 280).toFixed(1)}`), [frames]);
   const [x, y] = path[index].split(',');
   const brightness = 12 + speedKmh(frames[index]) / 11;
@@ -137,17 +191,16 @@ function Light({ frames, index }: ViewProps) {
       <path d="M100 0v300M200 0v300M0 100h300M0 200h300" fill="none" stroke="var(--carbon)" strokeWidth="7" />
     </svg>
     <div>
-      <p className="mono">Exposure</p>
-      <Options label="Light exposure" items={['Trail', 'Long']} active={exposure} select={setExposure} />
+      <strong>{speedKmh(frames[index])} km/h</strong>
       <p className="mono">Panel {pad(1 + Math.min(2, Math.floor(Number(x) / 100)) + 3 * Math.min(2, Math.floor(Number(y) / 100)))}</p>
     </div>
   </div>;
 }
 
 export const instruments = {
-  Timing: { View: Timing, title: 'Track position', note: 'The red dot follows the car. The dashed ring marks the next corner or the finish line.' },
-  Language: { View: Language, title: 'Radio fingerprints', note: 'Compare the style of two calls or write your own. These counts describe the writing. They can’t prove authorship.' },
+  Compare: { View: Compare, title: 'Prompt comparison', note: 'Compare two scripted readings of the same radio call. Keep the pedal to recover the missing field and pass the check.' },
+  Language: { View: Language, title: 'Radio notes', note: 'Try a scripted clarification, compare two radio calls or write your own. Changes stay in this example and never alter the recording.' },
   Checks: { View: Checks, title: 'Radio regression', note: 'Each frame gets a scripted radio call. Try a unit error or a one-second delay and see which calls fail.' },
-  Events: { View: Events, title: 'Terminal replay', note: 'Step through the recorded controls. Negative steering means left, positive means right. Inputs are sampled ten times a second.' },
-  Light: { View: Light, title: 'Nine-panel light study', note: 'The car takes the place of a moving silhouette. Speed widens the glow. Long exposure keeps the entire path.' },
+  Events: { View: Events, title: 'Terminal replay', note: 'Step through the controls at ten samples per second. Negative steering means left, positive means right.' },
+  Timing: { View: Timing, title: 'Track position', note: 'The ring marks the next corner. Switch to Trail or Long to see the lap as light. Speed widens the glow.' },
 } satisfies Record<Project['instrument'], { View: (props: ViewProps) => React.ReactNode; title: string; note: string }>;

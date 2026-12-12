@@ -3,16 +3,18 @@ import type { ReactNode } from 'react';
 import { INTRO_BOOT_SCRIPT } from '../config/intro';
 import '../styles/global.css';
 
+const description = 'Jarrod Low builds AI agents, language model evaluation tools and real-time systems. He studies Computer Science and Design at SUTD and is on exchange at Zhejiang University.';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://jarrodlow.com'),
-  title: 'Jarrod Low — Portfolio',
-  description: 'Jarrod Low, Computer Science and Design student at SUTD, on exchange in Hangzhou. Computer vision, LLM evaluation, and systems projects.',
+  title: 'Jarrod Low · AI & Backend Engineering',
+  description,
   alternates: { canonical: '/' },
   icons: { icon: { url: '/assets/favicon.svg', type: 'image/svg+xml' } },
   openGraph: {
     type: 'website',
-    title: 'Jarrod Low · AI Engineer',
-    description: 'Computer vision, LLM evaluation, and systems projects from an SUTD Computer Science and Design student in Hangzhou.',
+    title: 'Jarrod Low · AI & Backend Engineering',
+    description,
     url: '/',
     images: '/assets/og.png',
   },

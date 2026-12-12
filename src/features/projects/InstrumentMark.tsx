@@ -14,7 +14,9 @@ export function InstrumentMark({ name }: { name: Project['instrument'] }) {
       <path d="M27 10h26M27 21h18M27 32h23" />
     </>}
     {name === 'Events' && <path d="M15 9l12 11-12 11M31 31h18" strokeWidth="3.5" />}
-    {name === 'Light' && Array.from({ length: 9 }, (_, i) =>
-      <rect key={i} x={18 + i % 3 * 11} y={6 + Math.floor(i / 3) * 11} width="7" height="7" stroke="none" fill="currentColor" opacity={i === 4 ? 1 : i % 2 ? .65 : .35} />)}
+    {name === 'Compare' && <>
+      <path d="M7 12h17m15 0h18M7 28h9m30 0h11M32 4v32" />
+      <path d="m20 24 5 4-5 4m21-8-5 4 5 4" />
+    </>}
   </svg>;
 }
