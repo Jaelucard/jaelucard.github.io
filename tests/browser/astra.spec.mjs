@@ -11,14 +11,16 @@ test('all five studies share a frame and each links to the corresponding project
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
   await page.getByRole('link', { name: 'View projects' }).click();
+  await expect(page.locator('.project-row')).toHaveCount(5);
   const opener = page.locator('.project-row').first();
   await opener.focus();
   await page.keyboard.press('Enter');
   const checkProject = async (name, repo) => {
     await expect(page.getByRole('dialog', { name })).toBeVisible();
+    if (!repo) return await expect(page.locator('.detail-link')).toHaveCount(0);
     await expect(page.locator('.detail-link')).toHaveAttribute('href', 'https://github.com/Jaelucard/' + repo);
   };
-  await checkProject('PatchProof', 'PatchProof');
+  await checkProject('Elo');
   await expect(button(page, 'Close details')).toBeFocused();
   const title = page.locator('.detail-title');
   await page.evaluate(() => document.fonts.ready);
@@ -33,7 +35,7 @@ test('all five studies share a frame and each links to the corresponding project
   expect(time).not.toMatch(/^00:00\.0/);
   await round(page, 2).click();
   await expect(clock(page)).toHaveText(time);
-  await checkProject('Xiaoming', 'todo-agent');
+  await checkProject('Grimore');
   await button(page, /Speed ·/).click();
   await expect(page.getByRole('status')).toContainText('Speed note removed');
   await expect(button(page, /Pedal ·/)).toBeDisabled();
@@ -46,19 +48,19 @@ test('all five studies share a frame and each links to the corresponding project
   await expect(page.locator('.language-counts dd')).toHaveText(['3', '2.7', '2', '2']);
   await round(page, 3).click();
   await expect(clock(page)).toHaveText(time);
-  await checkProject('LLM Eval Lab', 'llm-eval-lab');
+  await checkProject('Xiaoming', 'todo-agent');
   await button(page, 'Clean').click();
   await expect(page.locator('.check-report')).toContainText(/^0 \//);
   await button(page, 'Stale call').click();
   await button(page, 'Next failure').click();
   await expect(page.locator('.check-fail').first()).toBeVisible();
-  await round(page, 4).click();
+  await round(page, 5).click();
   await checkProject('tetriSH', 'tetrish');
   await expect(page.locator('.event-log [data-current=true]')).toHaveCount(1);
   const index = Number(await slider(page).inputValue());
   await button(page, 'Frame →').click();
   await expect(slider(page)).toHaveValue(String(index + 1));
-  await round(page, 5).click();
+  await round(page, 4).click();
   await checkProject('F1 Dashboard', 'F1-Dashboard');
   await expect(page.locator('.lap-map')).toBeVisible();
   await button(page, 'Long').click();
@@ -102,7 +104,7 @@ test('failed lap request retries without losing access to project facts', async 
   });
   await page.goto('/');
   await button(page, 'Lap replay').click();
-  await expect(page.locator('.detail-description')).toContainText('OpenF1');
+  await expect(page.locator('.detail-description')).toContainText('live timing data');
   await button(page, 'Try again').click();
   await expect(slider(page)).toBeVisible();
   expect(attempts).toBe(2);
@@ -116,11 +118,11 @@ test('skill links, experience disclosure, contact and navigation remain accessib
   await expect(page.locator('#nav-menu a').first()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(button(page, 'Open navigation')).toBeFocused();
-  await button(page, 'React').click();
-  await expect(page.locator('.skill-projects button')).toHaveCount(4);
-  const lab = page.locator('.skill-projects').getByRole('button', { name: /LLM Eval Lab/ });
-  await lab.click();
-  await expect(page.getByRole('dialog', { name: 'LLM Eval Lab' })).toBeVisible();
+  await button(page, 'TypeScript').click();
+  await expect(page.locator('.skill-projects button')).toHaveCount(1);
+  const xiaoming = page.locator('.skill-projects').getByRole('button', { name: /Xiaoming/ });
+  await xiaoming.click();
+  await expect(page.getByRole('dialog', { name: 'Xiaoming' })).toBeVisible();
   for (const i of [3, 4, 5, 1, 2]) {
     await round(page, i).click();
     await expect(slider(page)).toBeVisible();
@@ -129,7 +131,7 @@ test('skill links, experience disclosure, contact and navigation remain accessib
     expect(overflows, 'Panel should fit at round ' + i).toEqual([]);
   }
   await button(page, 'Close details').click();
-  await expect(lab).toBeFocused();
+  await expect(xiaoming).toBeFocused();
   await button(page, 'ncurses').click();
   await expect(page.locator('.skill-projects button')).toHaveCount(1);
   await expect(page.locator('.skill-projects button')).toContainText('tetriSH');
@@ -209,8 +211,8 @@ test('without JavaScript the core portfolio content and source links remain read
   const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.locator('#projects .static-round')).toHaveCount(5);
-  await expect(page.locator('#projects .static-round').first()).toContainText('151 → 152');
-  await expect(page.locator('#projects .static-round a:visible').filter({ hasText: 'View source' })).toHaveCount(5);
+  await expect(page.locator('#projects .static-round').first()).toContainText('career planning platform');
+  await expect(page.locator('#projects .static-round a:visible').filter({ hasText: 'View source' })).toHaveCount(3);
   await expect(page.locator('#skills a[href="https://www.instagram.com/rascasseproductions/"]')).toBeVisible();
   await expect(page.locator('#experience .static-round:visible')).toHaveCount(3);
   await expect(page.locator('#skills').getByText('React', { exact: true })).toBeVisible();

@@ -53,11 +53,11 @@ The site still builds as a Next.js 16.4.6 static export with React and TypeScrip
 
 | Round | Source idea | Interaction and limits |
 | --- | --- | --- |
-| 01 · [PatchProof](https://github.com/Jaelucard/PatchProof/blob/main/docs/LIVE-RESULTS.md) | Check for lost fields | Compare two scripted readings of a radio call. A higher score can hide a newly missing pedal field. The actual project result shown alongside comes from the recorded synthetic-ticket experiment. |
-| 02 · [Xiaoming](https://github.com/Jaelucard/todo-agent/blob/main/SUBMIT.md) | Ask before acting | Choose one of two matching notes and undo the choice. The text modes compare short, full and custom calls. The recorded 117-case result belongs to the original app. |
-| 03 · [LLM Eval Lab](https://github.com/Jaelucard/llm-eval-lab/blob/main/docs/regression-testing.md) | Regression checks | Introduce a unit error or a one-second delay and step through the failures. A stale call can still pass when all fields match. |
-| 04 · [tetriSH](https://github.com/Jaelucard/tetrish) | Replay an event stream | Step through steering, pedals and speed at 100 ms intervals. Very brief inputs can fall between samples. |
-| 05 · [F1 Dashboard](https://github.com/Jaelucard/F1-Dashboard) | Live timing and replay | Read speed, position and the next turn, or show a short or long light trail. The hero and arcade shortcuts open this view directly. |
+| 01 · Elo | Compare | Compare two scripted readings of a radio call for missing fields. |
+| 02 · Grimore | Language | Choose one of two matching notes and undo the choice. Compare short, full and custom calls. |
+| 03 · [Xiaoming](https://github.com/Jaelucard/todo-agent/blob/main/SUBMIT.md) | Regression checks | Introduce a unit error or a one-second delay and step through the failures. A stale call can still pass when all fields match. |
+| 04 · [F1 Dashboard](https://github.com/Jaelucard/F1-Dashboard) | Live timing and replay | Read speed, position and the next turn, or show a short or long light trail. The hero and arcade shortcuts open this view directly. |
+| 05 · [tetriSH](https://github.com/Jaelucard/tetrish) | Replay an event stream | Step through steering, pedals and speed at 100 ms intervals. Very brief inputs can fall between samples. |
 
 **Keep one car for one visit.** The [selector](../../src/features/garage/cars.ts) advances in the requested order, once per document load. It remembers the ID in session storage, falling back to the history entry if storage is unavailable. An in-memory selection keeps the intro, [profile](../../src/components/Hero.tsx) and [print](../../src/features/lap/print.ts) in sync. The manual controls wrap, announce the new model and update the next starting point. A reserved 3∶1 space keeps the nameplate in place. Without scripting the static page shows an F2004 and hides the selector.
 

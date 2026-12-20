@@ -4,10 +4,10 @@ const github = 'https://github.com/Jaelucard/';
 
 // The lap shortcut always opens the track, regardless of the featured project.
 export const timingProject: Project = {
-  id: 'f1-dashboard', round: '05', title: 'F1 Dashboard', category: 'Full stack',
+  id: 'f1-dashboard', round: '04', title: 'F1 Dashboard', category: 'Full stack',
   instrument: 'Timing',
-  summary: 'Follow a race live or replay a recorded session.',
-  description: 'I built a timing screen that keeps the leaderboard, gaps and track map in sync. A FastAPI server streams OpenF1 data to React over WebSockets. Recorded sessions let me test the dashboard between races.',
+  summary: 'Turning my interest in Formula 1 into a real-time engineering challenge.',
+  description: 'I wanted to understand how race engineers make sense of continuously changing information. I built a dashboard that processes live timing data and synchronises driver positions, race events and leaderboard updates. The challenge was deciding how to present multiple streams of information without overwhelming the person reading them.',
   media: { kind: 'image', src: '/assets/projects/f1-dashboard.webp', width: 1200, height: 669, alt: 'F1 Dashboard showing the leaderboard, race flags and track map at Monza' },
   role: 'Full-stack developer', stack: ['Python', 'FastAPI', 'React', 'WebSockets'], year: '2026',
   link: github + 'F1-Dashboard',
@@ -15,43 +15,40 @@ export const timingProject: Project = {
 
 export const projects: Project[] = [
   {
-    id: 'patchproof', round: '01', title: 'PatchProof', category: 'AI tools', fastest: true,
-    instrument: 'Compare',
-    summary: 'Catch new errors even when a prompt’s overall score improves.',
-    description: 'I built PatchProof to compare two prompts field by field. In a test with synthetic support tickets, a revised prompt mistook a question about a kettle for an order update. PatchProof rejected the change even though the total score rose.',
-    media: { kind: 'result', value: '151 → 152', context: 'Checks passed out of 180. One previously correct field failed.' },
-    role: 'Creator', stack: ['Python', 'TypeScript', 'React', 'Nemotron'], year: '2026',
-    link: github + 'PatchProof',
-    evidence: { label: 'Read the results', href: github + 'PatchProof/blob/main/docs/LIVE-RESULTS.md' },
+    id:'elo', round:'01', title:'Elo', category:'Product engineering', fastest:true, instrument:'Compare',
+    summary:'Helping people understand where they are, where they want to go and how to get there.',
+    description:`Elo is an AI-powered career planning platform built for people in Singapore. It helps users discover potential career paths, assess their existing skills against real job requirements and develop personalised roadmaps to close the gaps. Users can upload their CV, explore career opportunities and track their job applications in one place.
+
+Working on Elo has taught me to approach software development from both a technical and product perspective. I work across interface design, feature development, backend integration and debugging, tracing issues from the user’s experience to their underlying cause. I’ve also been exploring how AI agents can help the team interpret customer feedback and prioritise improvements.`,
+    role:'Product & software developer', stack:['Product thinking','Full-stack development','Debugging','User experience','AI integration'], year:'2026',link:'',
+    media:{kind:'result',value:'Career planning',context:'From a CV and a target role to a personalised learning plan.'}
   },
   {
-    id: 'xiaoming', round: '02', title: 'Xiaoming', category: 'AI agent',
-    instrument: 'Language',
-    summary: 'Manage tasks in Chinese. Xiaoming asks which task you mean before deleting it.',
-    description: 'I added a Chinese-language task agent to an existing chat app. When two tasks match a request, Xiaoming asks which one you mean. Before making a change, the server checks the task ID, its current state and the fields the user asked to edit.',
+    id:'grimore', round:'02', title:'Grimore',category:'AI systems',instrument:'Language',
+    summary:'Building a second brain that remembers why I changed my mind.',
+    description:'I started Grimore because I was collecting more information than I could meaningfully retain. I designed a system that connects my observations, assumptions, experiments and reflections, allowing me to retrieve knowledge alongside the evidence behind it. Through this project, I’ve been exploring how AI can support long-term reasoning and personal knowledge management.',
+    role:'Creator',stack:['Python','DeepSeek','Markdown','Obsidian'],year:'2026',link:'',
+    media:{kind:'result',value:'Ask Grimore',context:'“What did I learn in Shenzhen that changed my mind?”'}
+  },
+  {
+    id: 'xiaoming', round: '03', title: 'Xiaoming', category: 'AI agent',
+    instrument: 'Checks',
+    summary: 'Teaching an AI agent when to act and when to ask.',
+    description: 'I developed a Chinese-language task agent capable of interpreting conversational instructions and executing structured operations. Much of my work involved identifying where the model misunderstood intent, designing safeguards around its actions and building evaluation pipelines to reproduce failures. I iteratively refined its behaviour through automated testing and browser-based validation.',
     media: { kind: 'result', value: '117 / 117', context: 'Cases passed in one Chromium and DeepSeek run. I checked the screen, API and saved data at 310 points.' },
-    role: 'Coding assessment', stack: ['TypeScript', 'React', 'Express', 'DeepSeek'], year: '2026',
+    role: 'AI agent developer', stack: ['TypeScript', 'React', 'Express', 'DeepSeek'], year: '2026',
     link: github + 'todo-agent',
     evidence: { label: 'Test notes (中文)', href: github + 'todo-agent/blob/main/SUBMIT.md' },
   },
+  timingProject,
   {
-    id: 'llm-eval-lab', round: '03', title: 'LLM Eval Lab', category: 'ML tools',
-    instrument: 'Checks',
-    summary: 'Test a model update against a baseline before it ships.',
-    description: 'I built a local tool for running the same tests against different language models. It pairs matching cases, measures the change in pass rate and reports whether the evidence is strong enough to flag a regression.',
-    media: { kind: 'result', value: 'Shared run history', context: 'The dashboard, command line and API share results. A failed comparison can stop a build.' },
-    role: 'Creator', stack: ['Python', 'FastAPI', 'SQLite', 'React'], year: '2026',
-    link: github + 'llm-eval-lab',
-    evidence: { label: 'Testing guide', href: github + 'llm-eval-lab/blob/main/docs/regression-testing.md' },
-  },
-  {
-    id: 'tetrish', round: '04', title: 'tetriSH', category: 'Systems',
+    id: 'tetrish', round: '05', title: 'tetriSH', category: 'Systems',
     instrument: 'Events',
-    summary: 'Play a multiplayer falling-block game in a terminal and replay the match.',
-    description: 'Our team of three built a multiplayer terminal game in C for SUTD’s CoreStack project. I worked on the game loop, keyboard input and terminal rendering. To get players on different networks connected, I traced problems through Docker, TLS and NAT.',
+    summary: 'Understanding what happens beneath the application layer.',
+    description: 'Working in a team of three, I developed the terminal game client, handling rendering, keyboard input and gameplay logic in C. Getting multiplayer sessions working across different networks required me to investigate connectivity issues involving Docker, TLS and NAT. It gave me practical experience debugging systems across multiple layers of the software stack.',
     media: { kind: 'image', src: '/assets/projects/tetrish.webp', width: 1132, height: 739, alt: 'tetriSH terminal match showing two player boards, upcoming pieces and controls' },
     role: 'Game client · Team of three', stack: ['C', 'ncurses', 'OpenSSL', 'Docker'], year: '2026',
     link: github + 'tetrish',
   },
-  timingProject,
+
 ];

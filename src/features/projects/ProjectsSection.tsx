@@ -37,7 +37,7 @@ export function ProjectsSection({
               <p>{project.description}</p>
               {project.media.kind === 'result' && <p><strong>{project.media.value}</strong> · {project.media.context}</p>}
               <p>{project.role} · {project.stack.join(' · ')} · {project.year}</p>
-              <a href={project.link}>View source ↗</a>
+              {project.link && <a href={project.link}>View source ↗</a>}
               {project.evidence && <> · <a href={project.evidence.href}>{project.evidence.label} ↗</a></>}
             </article>
           ))}

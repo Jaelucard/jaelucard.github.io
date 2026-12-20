@@ -127,3 +127,4 @@
   .round-switch { gap: 2px; }
   .round-switch button { width: min(44px, 14vw); }
 }
+.detail-description {white-space:pre-line}

@@ -113,7 +113,7 @@ export function DetailPanel({ project, trigger, onDismiss, onSelect, recording, 
           {startPlaying && replay}
           <div className="detail-record">
             <p className="detail-description">{project.description}</p>
-            {project.media.kind === 'image'
+            {project.id === 'elo' ? null : project.media.kind === 'image'
               ? <img className="detail-media" src={project.media.src} width={project.media.width}
                   height={project.media.height} alt={project.media.alt} />
               : <div className="detail-result">
@@ -122,13 +122,13 @@ export function DetailPanel({ project, trigger, onDismiss, onSelect, recording, 
                 </div>}
             <dl className="detail-facts">
               <div><dt>Role</dt><dd>{project.role}</dd></div>
-              <div><dt>Stack</dt><dd>{project.stack.join(' · ')}</dd></div>
+              <div><dt>{project.id === 'elo' ? 'Skills' : 'Stack'}</dt><dd>{project.stack.join(' · ')}</dd></div>
               <div><dt>Year</dt><dd>{project.year}</dd></div>
             </dl>
             <div className="detail-links">
-              <a className="detail-link" href={project.link} target="_blank" rel="noopener noreferrer">
+              {project.link && <a className="detail-link" href={project.link} target="_blank" rel="noopener noreferrer">
                 View source ↗
-              </a>
+              </a>}
               {project.evidence && <a href={project.evidence.href} target="_blank" rel="noopener noreferrer">
                 {project.evidence.label} ↗
               </a>}
