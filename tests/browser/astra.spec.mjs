@@ -132,7 +132,7 @@ test('skill links, experience disclosure, contact and navigation remain accessib
   }
   await button(page, 'Close details').click();
   await expect(xiaoming).toBeFocused();
-  await button(page, 'ncurses').click();
+  await button(page, 'Networking').click();
   await expect(page.locator('.skill-projects button')).toHaveCount(1);
   await expect(page.locator('.skill-projects button')).toContainText('tetriSH');
   for (const region of ['#skills', 'footer']) {

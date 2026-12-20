@@ -2,9 +2,9 @@ import { Fragment, useState } from 'react';
 import { rascasseInstagram } from '../contact/rascasse';
 import { projects } from '../projects/projects';
 import type { Project } from '../projects/types';
-import { skillGroups } from './skills';
+import { skillGroups, projectSkills } from './skills';
 
-const matches = (skill: string) => projects.filter(project => project.stack.includes(skill));
+const matches = (skill: string) => projects.filter(project => project.stack.includes(skill) || projectSkills[project.id]?.includes(skill));
 
 export function SkillsSection({ onOpen }: { onOpen: (project: Project, trigger: HTMLButtonElement) => void }) {
   const [selected, setSelected] = useState<string | null>(null);
@@ -26,15 +26,12 @@ export function SkillsSection({ onOpen }: { onOpen: (project: Project, trigger: 
         <div className="quali-cols">
           <div className="reveal">
             <h3 className="eyebrow">Profile</h3>
-            <p>I’m Jarrod Low, a third-year SUTD student on exchange at Zhejiang University in Hangzhou.</p>
-            <p>I build AI agents and test how they handle real requests. My task assistant, Xiaoming,
-              asks for clarification when a request could refer to two tasks. I also built PatchProof
-              to catch mistakes that a higher overall score can hide.</p>
-            <p>At MolarData, I checked the labels used to train computer vision models.
-              My team of five also placed first on the private leaderboard of a Kaggle
-              competition to detect AI-generated text.</p>
-            <p>I freestyle in hip-hop battles and race in the simulator. My goal is to fund my own
-              seat in a European GT3 championship.</p>
+            <p>I’m Jarrod Low, a third-year Computer Science and Design student at SUTD, currently on exchange at Zhejiang University in Hangzhou.</p>
+            <p>I work on Elo, a career planning platform for people in Singapore. Recently, I made it possible to retry a coffee chat request after a page reload if the user never got confirmation.</p>
+            <p>I built Grimore to answer a question I kept coming back to: <em>What changed my mind?</em> Its local interface lets me search my notes and trace a decision back to the evidence behind it.</p>
+            <p>With Xiaoming, my Chinese-language task agent, I test when it should ask for clarification. If two meetings match a request, it needs to know which one I mean before it deletes anything.</p>
+            <p>My team of five placed first on the private leaderboard in a Kaggle competition to detect AI-generated text. At MolarData, I checked training labels for computer vision models.</p>
+            <p>Outside of code, I freestyle in hip-hop battles and race in the simulator. My goal is to fund my own seat in a European GT3 championship.</p>
             <a className="creative-link" href={rascasseInstagram} target="_blank" rel="noopener noreferrer">
               <span className="mono">My creative outlet · Instagram</span>
               <strong>Rascasse Productions <span aria-hidden="true">↗</span></strong>
@@ -44,7 +41,7 @@ export function SkillsSection({ onOpen }: { onOpen: (project: Project, trigger: 
 
           <div className="reveal">
             <h3 className="eyebrow">Skills</h3>
-            <p className="skill-hint">Follow <span>↗</span> to see where I used each skill.</p>
+            <p className="skill-hint">Select a skill marked <span>↗</span> to see the projects behind it.</p>
             {skillGroups.map((group) => (
               <div className="skill-group" key={group.title}>
                 <h4>{group.title}</h4>
