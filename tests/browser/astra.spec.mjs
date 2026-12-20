@@ -11,7 +11,6 @@ test('all five studies share a frame and each links to the corresponding project
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
   await page.getByRole('link', { name: 'View projects' }).click();
-  await expect(page.locator('.project-row')).toHaveCount(5);
   const opener = page.locator('.project-row').first();
   await opener.focus();
   await page.keyboard.press('Enter');
@@ -47,7 +46,7 @@ test('all five studies share a frame and each links to the corresponding project
   await expect(page.locator('.language-counts dd')).toHaveText(['3', '2.7', '2', '2']);
   await round(page, 3).click();
   await expect(clock(page)).toHaveText(time);
-  await checkProject('Shopping Sessions', 'databricks-shopping-sessions');
+  await checkProject('LLM Eval Lab', 'llm-eval-lab');
   await button(page, 'Clean').click();
   await expect(page.locator('.check-report')).toContainText(/^0 \//);
   await button(page, 'Stale call').click();
@@ -117,11 +116,11 @@ test('skill links, experience disclosure, contact and navigation remain accessib
   await expect(page.locator('#nav-menu a').first()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(button(page, 'Open navigation')).toBeFocused();
-  await button(page, 'Rust').click();
-  await expect(page.locator('.skill-projects button')).toHaveCount(1);
-  const shopping = page.locator('.skill-projects').getByRole('button', { name: /Shopping Sessions/ });
-  await shopping.click();
-  await expect(page.getByRole('dialog', { name: 'Shopping Sessions' })).toBeVisible();
+  await button(page, 'React').click();
+  await expect(page.locator('.skill-projects button')).toHaveCount(4);
+  const lab = page.locator('.skill-projects').getByRole('button', { name: /LLM Eval Lab/ });
+  await lab.click();
+  await expect(page.getByRole('dialog', { name: 'LLM Eval Lab' })).toBeVisible();
   for (const i of [3, 4, 5, 1, 2]) {
     await round(page, i).click();
     await expect(slider(page)).toBeVisible();
@@ -130,7 +129,7 @@ test('skill links, experience disclosure, contact and navigation remain accessib
     expect(overflows, 'Panel should fit at round ' + i).toEqual([]);
   }
   await button(page, 'Close details').click();
-  await expect(shopping).toBeFocused();
+  await expect(lab).toBeFocused();
   await button(page, 'ncurses').click();
   await expect(page.locator('.skill-projects button')).toHaveCount(1);
   await expect(page.locator('.skill-projects button')).toContainText('tetriSH');

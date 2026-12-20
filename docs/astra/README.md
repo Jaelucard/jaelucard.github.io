@@ -55,7 +55,7 @@ The site still builds as a Next.js 16.4.6 static export with React and TypeScrip
 | --- | --- | --- |
 | 01 · [PatchProof](https://github.com/Jaelucard/PatchProof/blob/main/docs/LIVE-RESULTS.md) | Check for lost fields | Compare two scripted readings of a radio call. A higher score can hide a newly missing pedal field. The actual project result shown alongside comes from the recorded synthetic-ticket experiment. |
 | 02 · [Xiaoming](https://github.com/Jaelucard/todo-agent/blob/main/SUBMIT.md) | Ask before acting | Choose one of two matching notes and undo the choice. The text modes compare short, full and custom calls. The recorded 117-case result belongs to the original app. |
-| 03 · [Shopping Sessions](https://github.com/Jaelucard/databricks-shopping-sessions/blob/master/BENCHMARKS.md) | Regression checks | Introduce a unit error or a one-second delay and step through the failures. A stale call can still pass when all fields match. |
+| 03 · [LLM Eval Lab](https://github.com/Jaelucard/llm-eval-lab/blob/main/docs/regression-testing.md) | Regression checks | Introduce a unit error or a one-second delay and step through the failures. A stale call can still pass when all fields match. |
 | 04 · [tetriSH](https://github.com/Jaelucard/tetrish) | Replay an event stream | Step through steering, pedals and speed at 100 ms intervals. Very brief inputs can fall between samples. |
 | 05 · [F1 Dashboard](https://github.com/Jaelucard/F1-Dashboard) | Live timing and replay | Read speed, position and the next turn, or show a short or long light trail. The hero and arcade shortcuts open this view directly. |
 
