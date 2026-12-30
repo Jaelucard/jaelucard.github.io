@@ -538,6 +538,12 @@ a.contact-mail:hover{ text-decoration-color: var(--white); }
   .quali-cols{ grid-template-columns: 1fr; }
 }
 
+@media (min-width: 721px) and (max-width: 880px){
+  .nav-links{ gap: 12px; }
+  .nav-links a{ letter-spacing: .1em; }
+  .nav-links .nav-cta{ padding-inline: 12px; }
+}
+
 @media (max-width: 720px){
   :root{ --nav-h: 64px; }
   html { scrollbar-gutter: auto; }
@@ -557,6 +563,8 @@ a.contact-mail:hover{ text-decoration-color: var(--white); }
   .nav-links{
     display: none;
     position: absolute;
+    max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
     top: 100%;
     left: 0;
     right: 0;

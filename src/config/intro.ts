@@ -54,6 +54,7 @@ export type IntroMedia = Readonly<Record<IntroVariant, IntroVideo | null>>;
 
 // Runs before hydration so the first paint is either the curtain or the portfolio.
 export const INTRO_BOOT_SCRIPT = `(() => {
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
   const root = document.documentElement;
   const query = new URLSearchParams(location.search);
   if (query.get('capture') === 'hero') {

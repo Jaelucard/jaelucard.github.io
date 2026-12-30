@@ -137,7 +137,7 @@ test('skill links, experience disclosure, contact and navigation remain accessib
   await expect(page.locator('.skill-projects button')).toContainText('tetriSH');
   for (const region of ['#skills', 'footer']) {
     const link = page.locator(region).getByRole('link', { name: /Rascasse Productions/i });
-    await expect(link).toHaveAttribute('href', 'https://www.instagram.com/rascasseproductions/');
+    await expect(link).toHaveAttribute('href', '/rascasse/');
     await expect(link).toBeVisible();
   }
   await page.locator('.experience-row').nth(1).click();
@@ -213,7 +213,7 @@ test('without JavaScript the core portfolio content and source links remain read
   await expect(page.locator('#projects .static-round')).toHaveCount(5);
   await expect(page.locator('#projects .static-round').first()).toContainText('career planning platform');
   await expect(page.locator('#projects .static-round a:visible').filter({ hasText: 'View source' })).toHaveCount(3);
-  await expect(page.locator('#skills a[href="https://www.instagram.com/rascasseproductions/"]')).toBeVisible();
+  await expect(page.locator('#skills a[href="/rascasse/"]')).toBeVisible();
   await expect(page.locator('#experience .static-round:visible')).toHaveCount(3);
   await expect(page.locator('#skills').getByText('React', { exact: true })).toBeVisible();
   await expect(page.locator('.contact-mail').first()).toBeVisible();

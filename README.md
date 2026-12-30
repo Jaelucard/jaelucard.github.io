@@ -116,6 +116,12 @@ Each project carries an `instrument` key from [the project type](src/features/pr
 
 Run `npm test` and `npm run build` after changes to check the feature tests, TypeScript and production build.
 
+## Rascasse Productions
+
+The navigation, profile and footer open [the studio page](src/app/rascasse/page.tsx) at `/rascasse/`. Add each film to [the catalogue](src/app/rascasse/films.ts) and put its matching MP4 and WebP poster in `public/media/rascasse/`. Use the film ID for both filenames. Keep unreleased footage outside `public/` as the static export includes every file there.
+
+The muted opening loop uses `preview.mp4`. The viewer plays `showreel.mp4` with sound on request. When recutting the reel, keep both versions in sync and update the cut times and duration in the catalogue. The opening still is `spa.webp`. The share image is `share.jpg`.
+
 ## Cockpit launch intro
 
 The cockpit intro plays on homepage visits and reloads, with a fade from the neutral gear display into the Hero. Use `/?intro=1` or the footer's **Replay intro** button to replay it. The automatic intro respects reduced motion, Save-Data, anchor links and browser history restoration. Use `/?capture=hero` for a clean Hero capture without the navigation or action buttons.

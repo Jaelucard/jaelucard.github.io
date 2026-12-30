@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react';
-import { rascasseInstagram } from '../contact/rascasse';
+import { rascassePath } from '../contact/rascasse';
 import { projects } from '../projects/projects';
 import type { Project } from '../projects/types';
 import { skillGroups, projectSkills } from './skills';
@@ -32,9 +32,9 @@ export function SkillsSection({ onOpen }: { onOpen: (project: Project, trigger: 
             <p>With Xiaoming, my Chinese-language task agent, I test when it should ask for clarification. If two meetings match a request, it needs to know which one I mean before it deletes anything.</p>
             <p>My team of five placed first on the private leaderboard in a Kaggle competition to detect AI-generated text. At MolarData, I checked training labels for computer vision models.</p>
             <p>Outside of code, I freestyle in hip-hop battles and race in the simulator. My goal is to fund my own seat in a European GT3 championship.</p>
-            <a className="creative-link" href={rascasseInstagram} target="_blank" rel="noopener noreferrer">
-              <span className="mono">My creative outlet · Instagram</span>
-              <strong>Rascasse Productions <span aria-hidden="true">↗</span></strong>
+            <a className="creative-link" href={rascassePath}>
+              <span className="mono">Motorsport films and motion design</span>
+              <strong>Rascasse Productions <span aria-hidden="true">→</span></strong>
             </a>
             <p className="profile-quote">Find the limit, work out why it is there, then <em>move it.</em></p>
           </div>

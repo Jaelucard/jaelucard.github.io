@@ -1,16 +1,21 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
+import { rascassePath } from '../features/contact/rascasse';
 import { useNavScroll, type NavSectionId } from '../hooks/useNavScroll';
 import { LogoButton } from './LogoButton';
 
-const NAV_ITEMS: readonly { id: NavSectionId; label: string }[] = [
+const NAV_ITEMS: readonly { id: NavSectionId | 'rascasse'; label: string }[] = [
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
+  { id: 'rascasse', label: 'Rascasse' },
   { id: 'marina-bay', label: 'Play' },
 ];
 
-export function Navigation() {
+export function Navigation({ studio = false }: { studio?: boolean }) {
   const { scrolled, activeSection } = useNavScroll();
+  const home = studio ? '/' : '';
   const [menuOpen, setMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -51,13 +56,13 @@ export function Navigation() {
     >
       <div className="nav-identity">
         <LogoButton />
-        <a className="nav-brand" href="#top" onClick={() => setMenuOpen(false)}>JAR<em>ROD</em></a>
+        <a className="nav-brand" href={`${home}#top`} onClick={() => setMenuOpen(false)}>JAR<em>ROD</em></a>
       </div>
       <div className="nav-controls">
         <a
           className="nav-cta nav-cta-mobile"
           href="#contact"
-          aria-current={activeSection === 'contact' ? 'location' : undefined}
+          aria-current={!studio && activeSection === 'contact' ? 'location' : undefined}
           onClick={() => setMenuOpen(false)}
         >
           Contact
@@ -77,8 +82,8 @@ export function Navigation() {
           {NAV_ITEMS.map(({ id, label }) => (
             <li key={id}>
               <a
-                href={`#${id}`}
-                aria-current={activeSection === id ? 'location' : undefined}
+                href={id === 'rascasse' ? (studio ? '#top' : rascassePath) : `${home}#${id}`}
+                aria-current={studio && id === 'rascasse' ? 'page' : activeSection === id ? 'location' : undefined}
                 onClick={() => setMenuOpen(false)}
               >
                 {label}
@@ -89,7 +94,7 @@ export function Navigation() {
             <a
               className="nav-cta"
               href="#contact"
-              aria-current={activeSection === 'contact' ? 'location' : undefined}
+              aria-current={!studio && activeSection === 'contact' ? 'location' : undefined}
               onClick={() => setMenuOpen(false)}
             >
               Contact
