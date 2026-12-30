@@ -88,18 +88,18 @@ export function DetailPanel({ project, trigger, onDismiss, onSelect, recording, 
     >
       <div className="detail-inner">
         <div className="detail-header">
-          <div className="round-switch" role="group" aria-label="Explore the same lap through another project">
+          <div className="round-switch" role="group" aria-label={startPlaying ? "Replay views" : "Switch projects"}>
             {projects.map(item => <button
               key={item.id}
               type="button"
-              aria-label={`${item.round} ${item.instrument}, ${item.title}`}
+              aria-label={`${item.round} ${startPlaying ? item.instrument : item.title}`}
               title={item.title}
               aria-pressed={item.id === project.id}
               onClick={() => {
                 onSelect(item);
                 if (dialogRef.current) dialogRef.current.scrollTop = 0;
               }}
-            >{item.round} <span>{item.instrument}</span></button>)}
+            >{item.round} <span>{startPlaying ? item.instrument : item.title}</span></button>)}
           </div>
           <button ref={closeRef} className="detail-close" type="button" onClick={requestClose} aria-label="Close details">
             <span>Close</span> <b aria-hidden="true">×</b>
@@ -113,13 +113,6 @@ export function DetailPanel({ project, trigger, onDismiss, onSelect, recording, 
           {startPlaying && replay}
           <div className="detail-record">
             <p className="detail-description">{project.description}</p>
-            {project.id === 'elo' ? null : project.media.kind === 'image'
-              ? <img className="detail-media" src={project.media.src} width={project.media.width}
-                  height={project.media.height} alt={project.media.alt} />
-              : <div className="detail-result">
-                  <strong>{project.media.value}</strong>
-                  <p>{project.media.context}</p>
-                </div>}
             <dl className="detail-facts">
               <div><dt>Role</dt><dd>{project.role}</dd></div>
               <div><dt>{project.id === 'elo' ? 'Skills' : 'Stack'}</dt><dd>{project.stack.join(' · ')}</dd></div>
@@ -127,14 +120,23 @@ export function DetailPanel({ project, trigger, onDismiss, onSelect, recording, 
             </dl>
             <div className="detail-links">
               {project.link && <a className="detail-link" href={project.link} target="_blank" rel="noopener noreferrer">
-                View source ↗
+                {project.linkLabel ?? 'View source'} ↗
               </a>}
               {project.evidence && <a href={project.evidence.href} target="_blank" rel="noopener noreferrer">
                 {project.evidence.label} ↗
               </a>}
             </div>
           </div>
-          {!startPlaying && replay}
+          {!startPlaying && <aside className="detail-demo product-example">
+            <h3 className="mono">{project.exampleLabel}</h3>
+            {project.media.kind === 'image'
+              ? <img className="detail-media" src={project.media.src} width={project.media.width}
+                  height={project.media.height} alt={project.media.alt} />
+              : <div className="detail-result">
+                  <strong>{project.media.value}</strong>
+                  <p>{project.media.context}</p>
+                </div>}
+          </aside>}
         </div>
       </div>
     </dialog>

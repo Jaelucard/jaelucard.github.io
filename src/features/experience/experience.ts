@@ -14,12 +14,17 @@ export const experience: Experience[] = [
     time: '2024–2028',
   },
   {
-    position: 'P2', title: 'Computer Vision Intern', organization: 'MolarData, Hangzhou',
+    position: 'P2', title: 'Founder & Creative Director', organization: 'Rascasse Productions',
+    note: 'Motorsport storytelling, creative direction, animation, branding and production.',
+    time: '2026–Present',
+  },
+  {
+    position: 'P3', title: 'Computer Vision Intern', organization: 'MolarData, Hangzhou',
     note: 'I reviewed model-generated image labels, corrected annotations and added training examples. I also helped build a photo editor that lets photographers adjust focal length after taking a shot and extend the scene beyond the frame.',
     time: 'Oct–Dec 2025',
   },
   {
-    position: 'P3', title: 'Database Management Assistant', organization: 'MINDEF, Singapore',
+    position: 'P4', title: 'Database Management Assistant', organization: 'MINDEF, Singapore',
     note: 'I maintained service injury claims records for the Singapore Armed Forces. I combined recurring review and payment steps into an Excel VBA macro to reduce manual entry.',
     time: 'Mar 2022–Feb 2024',
   },

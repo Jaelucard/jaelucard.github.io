@@ -20,8 +20,19 @@ test('all five studies share a frame and each links to the corresponding project
     if (!repo) return await expect(page.locator('.detail-link')).toHaveCount(0);
     await expect(page.locator('.detail-link')).toHaveAttribute('href', 'https://github.com/Jaelucard/' + repo);
   };
-  await checkProject('Elo');
-  await expect(button(page, 'Close details')).toBeFocused();
+  await expect(page.locator('.detail-link')).toHaveAttribute('href', 'https://elocareers.com');
+  for (const i of [1, 2, 3, 4, 5]) {
+    await round(page, i).click();
+    await expect(page.locator('.product-example')).toBeVisible();
+    await expect(page.locator('.lap-replay')).toHaveCount(0);
+  }
+  await page.keyboard.press('Escape');
+  await expect(opener).toBeFocused();
+  const replay = button(page, 'Lap replay');
+  await replay.click();
+  await button(page, 'Pause replay').click();
+  await round(page, 1).click();
+
   const title = page.locator('.detail-title');
   await page.evaluate(() => document.fonts.ready);
   expect(await title.evaluate(el => el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight))).toBeLessThan(1.2);
@@ -73,7 +84,7 @@ test('all five studies share a frame and each links to the corresponding project
   await expect.poll(async () => Number(await slider(page).inputValue())).toBeLessThan(100);
   await button(page, 'Pause replay').click();
   await page.keyboard.press('Escape');
-  await expect(opener).toBeFocused();
+  await expect(replay).toBeFocused();
   expect(errors).toEqual([]);
 });
 
@@ -125,7 +136,7 @@ test('skill links, experience disclosure, contact and navigation remain accessib
   await expect(page.getByRole('dialog', { name: 'Xiaoming' })).toBeVisible();
   for (const i of [3, 4, 5, 1, 2]) {
     await round(page, i).click();
-    await expect(slider(page)).toBeVisible();
+    await expect(page.locator('.product-example')).toBeVisible();
     const overflows = await page.locator('.detail-panel, .lap-replay, .instrument-stage').evaluateAll(elements =>
       elements.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className));
     expect(overflows, 'Panel should fit at round ' + i).toEqual([]);
@@ -165,6 +176,10 @@ test.describe('touch navigation and replay', () => {
     await page.locator('#nav-menu a[href="#projects"]').tap();
     await expect(page.locator('.project-row').first()).toBeInViewport();
     await page.locator('.project-row').first().tap();
+    await expect(page.locator('.product-example')).toBeVisible();
+    await button(page, 'Close details').tap();
+    await button(page, 'Lap replay').tap();
+    await button(page, 'Pause replay').tap();
     const seek = slider(page);
     await seek.tap({ position: { x: 210, y: 25 } });
     expect(Number(await seek.inputValue())).toBeGreaterThan(600);
@@ -176,7 +191,7 @@ test.describe('touch navigation and replay', () => {
     await round(page, 5).tap();
     await expect(seek).toHaveValue(after);
     await button(page, 'Close details').tap();
-    await expect(page.locator('.project-row').first()).toBeInViewport();
+    await expect(button(page, 'Lap replay')).toBeInViewport();
   });
 });
 
@@ -214,7 +229,7 @@ test('without JavaScript the core portfolio content and source links remain read
   await expect(page.locator('#projects .static-round').first()).toContainText('career planning platform');
   await expect(page.locator('#projects .static-round a:visible').filter({ hasText: 'View source' })).toHaveCount(3);
   await expect(page.locator('#skills a[href="/rascasse/"]')).toBeVisible();
-  await expect(page.locator('#experience .static-round:visible')).toHaveCount(3);
+  await expect(page.locator('#experience .static-round:visible')).toHaveCount(4);
   await expect(page.locator('#skills').getByText('React', { exact: true })).toBeVisible();
   await expect(page.locator('.contact-mail').first()).toBeVisible();
   await expect(page.locator('.hero-play')).toBeHidden();

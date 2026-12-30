@@ -29,8 +29,8 @@ export function ProjectRow({
         </span>
         <span className="classification-org">{project.summary}</span>
       </span>
-      <span className="project-instrument mono"><InstrumentMark name={project.instrument} />{project.instrument}</span>
-      <span className="classification-meta mono">{project.category}<span className="mobile-view"> · {project.instrument}</span></span>
+      <span className="project-instrument mono"><InstrumentMark name={project.instrument} />{project.exampleLabel}</span>
+      <span className="classification-meta mono">{project.category}<span className="mobile-view"> · {project.exampleLabel}</span></span>
       <span className="classification-meta mono">{project.year}</span>
       <span className="classification-open" aria-hidden="true">+</span>
     </button>

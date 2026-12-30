@@ -128,3 +128,11 @@
   .round-switch button { width: min(44px, 14vw); }
 }
 .detail-description {white-space:pre-line}
+
+.product-example { align-self: center; padding-block: 16px; }
+.product-example h3 { margin-bottom: 14px; color: var(--ink-subtle); text-transform: uppercase; letter-spacing: .12em; }
+.product-example .detail-media { max-height: none; display: block; }
+.product-example .detail-result p { font-size: 17px; max-width: 42ch; }
+@media (min-width: 801px) and (max-width: 1050px) {
+  .round-switch button span { display: none; }
+}

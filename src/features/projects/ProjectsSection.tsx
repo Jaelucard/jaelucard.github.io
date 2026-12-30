@@ -18,7 +18,7 @@ export function ProjectsSection({
         </div>
         <div className="project-heading">
           <h2 className="section-title display red">Projects</h2>
-          <p>Explore five projects through one simulated lap of Marina Bay.</p>
+          <p>Select a project to see what I built and how it works.</p>
         </div>
         <div className="classification-list">
           {projects.map((project) => (
@@ -37,7 +37,7 @@ export function ProjectsSection({
               <p>{project.description}</p>
               {project.media.kind === 'result' && <p><strong>{project.media.value}</strong> · {project.media.context}</p>}
               <p>{project.role} · {project.stack.join(' · ')} · {project.year}</p>
-              {project.link && <a href={project.link}>View source ↗</a>}
+              {project.link && <a href={project.link}>{project.linkLabel ?? 'View source'} ↗</a>}
               {project.evidence && <> · <a href={project.evidence.href}>{project.evidence.label} ↗</a></>}
             </article>
           ))}

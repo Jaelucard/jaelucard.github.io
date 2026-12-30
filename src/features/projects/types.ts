@@ -15,6 +15,8 @@ export interface Project {
   stack: string[];
   year: string;
   link: string;
+  linkLabel?: string;
+  exampleLabel: string;
   evidence?: { label: string; href: string };
   fastest?: boolean;
 }
