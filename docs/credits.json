@@ -1,0 +1,22 @@
+{
+  "illustrations": {
+    "generator": "OpenAI ImageGen",
+    "references": {
+      "2004 · F2004": "https://www.formula1.com/en/latest/article/6-times-the-best-f1-drivers-and-best-cars-combined-to-produce-relentless.1CTkcvRroW9ejeyjnKDTTU",
+      "2026 · SF-26 Monza": "https://www.motorsport.com/f1/news/ferrari-unveils-michael-schumacher-inspired-f1-livery-for-italian-gp/10851263/",
+      "2024 · SF-24": "https://www.formula1.com/en/latest/article/gallery-check-out-every-angle-of-ferraris-new-f1-car-the-sf-24.2F8iYdweWceCIg2g9CZJK3",
+      "1951 · 375 F1": "https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/cos_ferrari_inizio_celebrazioni_70_anni_eng.pdf#page=3",
+      "1958 · Dino 246 F1": "https://www.auto-motor-und-sport.de/formel-1/f1-saison-1958-ferrari-muss-collins-hawthorn/",
+      "2007 · F2007": "https://cdn-7.motorsport.com/images/mgl/6OexLbm2/s700/f1-brazilian-gp-2007-kimi-raikkonen-ferrari-f2007.jpg",
+      "1976 · 312 T2": "https://www.racingsportscars.com/f1/1976/Monaco-1976-05-30-001.jpg",
+      "SF-26 stars": "https://cdn-1.motorsport.com/images/mgl/24QGBBzY/s700/sf-26-monza-special-livery.webp"
+    }
+  },
+  "Marina Bay": {
+    "Pinned circuit geometry": "https://github.com/bacinger/f1-circuits/blob/8094e957b8d6aa8b9f4510c93968556cccd30e02/circuits/sg-2008.geojson",
+    "Circuit repository and licence": "https://github.com/bacinger/f1-circuits",
+    "Formula 1: Singapore 2026": "https://www.formula1.com/en/racing/2026/singapore",
+    "Singapore GP fast facts": "https://singaporegp.sg/en/fanzone/sgp-fast-facts/",
+    "FIA 2025 Singapore circuit map": "https://www.fia.com/system/files/decision-document/2025_singapore_grand_prix_-_event_notes_-_circuit_map_pit_lane_emergency_exits_map_and_quarantine_zone.pdf"
+  }
+}
