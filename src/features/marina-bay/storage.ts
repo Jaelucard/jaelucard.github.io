@@ -15,8 +15,12 @@ function browserStorage(): BestLapStorage | null {
 }
 
 export function readBestLap(storage: BestLapStorage | null = browserStorage()): number | null {
+  try { return parseBestLap(storage?.getItem(BEST_LAP_KEY)); }
+  catch { return null; }
+}
+
+function parseBestLap(raw: string | null | undefined): number | null {
   try {
-    const raw = storage?.getItem(BEST_LAP_KEY);
     if (!raw) return null;
     const value: unknown = JSON.parse(raw);
     if (!value || typeof value !== 'object') return null;
@@ -31,7 +35,7 @@ export function readBestLap(storage: BestLapStorage | null = browserStorage()): 
 export function saveBestLap(seconds: number, storage: BestLapStorage | null = browserStorage()): boolean {
   if (!storage || !Number.isFinite(seconds) || seconds < MIN_LAP_TIME) return false;
   try {
-    const previous = readBestLap(storage);
+    const previous = parseBestLap(storage.getItem(BEST_LAP_KEY));
     if (previous !== null && previous <= seconds) return true;
     storage.setItem(BEST_LAP_KEY, JSON.stringify({
       version: SCHEMA_VERSION, layout: LAYOUT, rules: 'arcade-v1', seconds,

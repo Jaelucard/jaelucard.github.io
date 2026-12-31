@@ -60,3 +60,22 @@ test('an impossible stored record cannot prevent a legitimate new best', () => {
   assert.equal(saveBestLap(104.16, storage), true);
   assert.equal(readBestLap(storage), 104.16);
 });
+
+test('a failed read cannot overwrite a faster lap even when writes work', () => {
+  const storage = memoryStorage(JSON.stringify(record(100)));
+  const read = storage.getItem;
+  storage.getItem = () => { throw new Error('read blocked'); };
+  assert.equal(readBestLap(storage), null);
+  assert.equal(saveBestLap(110, storage), false);
+  assert.equal(storage.writes, 0);
+  storage.getItem = read;
+  assert.equal(readBestLap(storage), 100);
+  assert.equal(saveBestLap(99, storage), true);
+  assert.equal(readBestLap(storage), 99);
+});
+
+test('a failed write returns false after a successful read', () => {
+  const storage = memoryStorage();
+  storage.setItem = () => { throw new Error('quota'); };
+  assert.equal(saveBestLap(100, storage), false);
+});

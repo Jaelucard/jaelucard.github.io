@@ -244,3 +244,21 @@ test('development: an automated driver completes the entire circuit and the best
   await section.getByRole('button', { name: /Start your lap/ }).click();
   await expect(page.locator('#marina-bay .mb-lap-records > div').first().locator('dd')).toHaveText(bestText);
 });
+
+test('the lap timer stays quiet and race announcements use a polite live region', async ({ page }) => {
+  const { section, canvas, timer } = await openGame(page);
+  await expect(canvas).toHaveAccessibleName(/Marina Bay/);
+  await expect(timer).toHaveAttribute('aria-live', 'off');
+  await expect(section.locator('[role=status]')).toHaveAttribute('aria-live', 'polite');
+});
+
+test('a missing canvas context leaves the site usable', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto('/#marina-bay');
+  const game = page.locator('#marina-bay');
+  await game.getByRole('button', { name: /Start your lap/ }).click();
+  await expect(game.getByRole('alert')).toContainText('The circuit cannot open here');
+  await expect(page.locator('#projects .project-row').first()).toBeEnabled();
+});

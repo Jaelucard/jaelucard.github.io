@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": [],
+    "incremental": false
+  },
+  "include": ["src/features/marina-bay/simulation.ts"]
+}
